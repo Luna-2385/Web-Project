@@ -1,0 +1,241 @@
+* {
+    margin: 0%;
+    padding: 0%;
+    box-sizing: border-box;
+}
+
+:root {
+    --navy: #004377;
+    --teal: #05A1A2;
+    --white: #FFFFFF;
+    --writing: rgb(247, 247, 240);
+    --light: rgb(192, 244, 227)
+}
+
+html {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 0, 0, 0.4) transparent;
+}
+
+header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 35%;
+    background-color: var(--white);
+    padding: 1%;
+
+    #heading {
+        list-style: none;
+        text-decoration: none;
+        display: flex;
+        gap: 12%;
+        margin-right: 5%;
+        width: 40%;
+
+        a {
+            text-decoration: none;
+            color: var(--navy);
+            max-width: 50%;
+        }
+
+        a:hover {
+            cursor: pointer;
+            color: var(--teal);
+        }
+    }
+
+    #logo {
+        width: 20%;
+        height: auto;
+    }
+}
+
+#home {
+    background: linear-gradient(90deg, #004377, #05A1A2);
+    display: flex;
+    padding: 0% 5%;
+    justify-content: center;
+    align-items: center;
+    height: 50vh;
+
+    div {
+        max-width: 80%;
+    }
+
+    h2,
+    p,
+    span {
+        color: var(--writing);
+    }
+
+    span {
+        display: block;
+        background-color: var(--teal);
+        width: 50%;
+        text-align: center;
+        padding: 2%;
+        border-radius: 15px;
+        margin-top: 5%;
+    }
+
+    span:hover {
+        cursor: pointer;
+        color: var(--teal);
+        background-color: var(--writing);
+    }
+
+    p {
+        margin-top: 5%;
+        line-height: 140%;
+    }
+
+    #asian {
+        width: 50%;
+        height: 100%;
+    }
+}
+
+#brands {
+    display: flex;
+    gap: 5%;
+    margin: 2% 0%;
+    padding: 1%;
+    overflow-x: auto;
+    /* hides scroll bar */
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+
+    span {
+        display: flex;
+        border: 2px solid;
+        border-color: var(--navy);
+        background-color: var(--light);
+        padding: 10px;
+        color: var(--navy);
+        border-radius: 50%;
+        height: 100px;
+        width: 100px;
+        text-align: center;
+        justify-content: center;
+        align-items: center;
+
+        img {
+            height: inherit;
+            border: 2px solid var(--navy);
+            border-radius: 50%;
+        }
+
+        img:hover {
+            cursor: pointer;
+            border-color: var(--light);
+        }
+    }
+
+    /* span:hover {
+        cursor: pointer;
+        color: var(--writing);
+        background-color: var(--navy);
+        border-color: var(--light);
+    } */
+}
+
+#brands:hover {
+    scrollbar-color: rgba(0, 0, 0, 0.4) transparent;
+}
+
+#featured {
+    position: relative;
+    margin-top: 3%;
+
+
+    h3 {
+        color: var(--navy);
+        font-weight: bold;
+    }
+
+    #viewall {
+        background-color: var(--white);
+        border: 2px solid var(--navy);
+        border-radius: 15px;
+        padding: 5px;
+        text-align: center;
+        font-size: small;
+        position: absolute;
+        right: 5px;
+        top: 1px;
+        color: var(--navy);
+    }
+
+    #viewall:hover {
+        cursor: pointer;
+        color: var(--white);
+        background-color: var(--navy);
+        border-color: var(--white);
+    }
+
+    .feature {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 30px;
+        margin-top: 2%;
+        overflow-x: auto;
+        /* hides scroll bar */
+        scrollbar-width: thin;
+        scrollbar-color: transparent transparent;
+
+
+        .product {
+            display: block;
+            border: 2px solid var(--navy);
+            padding: 1%;
+            width: 200px;
+
+            span {
+                display: block;
+            }
+
+            img {
+                max-width: 90px;
+            }
+        }
+    }
+
+    .feature:hover {
+        scrollbar-color: rgba(0, 0, 0, 0.4) transparent;
+    }
+}
+
+/*  .heart-checkbox {
+    display: none;
+    Hides the default box 
+} */
+
+.heart-label {
+    font-size: 20px;
+    color: #ccc;
+    /* Unchecked color */
+    cursor: pointer;
+    user-select: none;
+    transition: color 0.2s ease, transform 0.2s ease;
+    display: inline-block;
+}
+
+/* Changes color and adds a slight pop when checked */
+.heart-checkbox:checked+.heart-label {
+    color: #e63946;
+    /* Checked color */
+    transform: scale(1.15);
+}
+
+#about {
+    background: linear-gradient(10deg, #004377, #05A1A2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    .footer-links {
+        display: flex;
+    }
+}
