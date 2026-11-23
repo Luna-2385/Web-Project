@@ -10,9 +10,7 @@
 </head>
 
 <body>
-    /*added a search bar , fav and cart*/
 
-    <div class="header-actions">
         <header>
             <img src="images/CareBridge Healthcare Logo (1).png" alt="CareBridge logo" id="logo">
 
@@ -26,10 +24,10 @@
                     </button>
                 </div>
 
-                <div class="header-icons">
-                    <a href="favorite_items.html" class="heart-icon">♥</a>
-                    <a href="cart.html" class="cart-icon">🛒</a>
-                </div>
+               <div class="header-icons">
+    <a href="favorite_items.html" class="heart-icon" aria-label="Favorite items">♥</a>
+    <a href="cart.html" class="cart-icon" aria-label="Shopping cart">🛒</a>
+</div>
 
             </div>
 
@@ -37,11 +35,10 @@
                 <li><a href="index.html">Home</a></li>
                 <li><a href="shop.html">Shop</a></li>
                 <li><a href="">Categories</a></li>
-                <li><a href="#about">About Us</a></li>
+                <li><a href="#FAQ">FAQ</a></li>
             </ul>
         </header>
 
-    </div>
 
     <div id="home">
         <div>
@@ -80,60 +77,61 @@
         <span id="viewall">VIEW ALL</span>
         <div class="feature" id="feature">
             <a href="shop.html#medications">
-                <div class="product">
+                <div class="category_card">
                     <img src="images/medicine.jpg" alt="medicine">
                     <h6>medications</h6>
 
                 </div>
             </a>
             <a href="shop.html#skincare">
-                <div class="product">
+                <div class="category_card">
                     <img src="images/skincare.jpg" alt="skincare products">
                     <h6>skincare</h6>
 
                 </div>
             </a><a href="shop.html#hair_care">
-                <div class="product">
+                <div class="category_card">
                     <img src="images/hair care.jpg" alt="hair care products">
                     <h6>hair care</h6>
                 </div>
             </a> <a href="shop.html#body_care">
-                <div class="product">
+                <div class="category_card">
                     <img src="images/body care.jpg" alt="body care products">
                     <h6>body care</h6>
                 </div>
             </a> <a href="shop.html#makeup">
-                <div class="product">
+                <div class="category_card">
                     <img src="images/makeup.jpg" alt="makeup products">
                     <h6>makeup </h6>
                 </div>
             </a> <a href="shop.html#oral_care">
                 <div id="view_all_items">
 
-                    <div class="product">
+                    <div class="category_card">
                         <img src="images/oral care.jpg" alt="oral care products">
                         <h6>oral care</h6>
                     </div>
             </a> <a href="shop.html#first_aid">
-                <div class="product">
+                <div class="category_card">
                     <img src="images/first aid.jpg" alt="first aid">
                     <h6>first aid and medical supplies</h6>
                 </div>
             </a> <a href="shop.html#baby_care">
-                <div class="product">
+                <div class="category_card">
                     <img src="images/baby care.jpg" alt="baby care">
                     <h6>baby care</h6>
                 </div>
             </a> <a href="shop.html#nutrition">
-                <div class="product">
+                <div class="category_card">
                     <img src="images/nutrition.jpg" alt="nutrition and wellness">
                     <h6>nutrition and wellness</h6>
                 </div>
             </a>
-            <div class="product">
+            <a href="shop.html#personal_hygiene">
+            <div class="category_card">
                 <img src="images/hygiene.jpeg" alt="personal hygiene">
                 <h6>personal hygiene</h6>
-            </div>
+            </div></a>
 
 
 
@@ -141,6 +139,27 @@
         </div>
     </div>
     </div>
+    <section id="FAQ" style="color: #004377;">
+        <h2>FREQUENTLY ASKED QUESTIONS</h2>
+        <details>
+            <summary>How can I place an order?</summary>
+            <p>You can browse our products, add your desired items to the cart, and proceed to checkout.</p>
+        </details>
+    </div>
+
+    <div class="faq-item">
+        <details>
+            <summary>Do you offer delivery?</summary>
+            <p>Yes! We offer delivery to make accessing your healthcare essentials easier.</p>
+        </details>
+    </div>
+
+    <div class="faq-item">
+        <details>
+            <summary>How can I contact CareBridge?</summary>
+            <p>You can reach us through our Contact Us page.</p>
+        </details>
+    </section>
 
     <footer id="about">
         <div class="footer-content">
