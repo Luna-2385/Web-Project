@@ -6,18 +6,42 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CareBridge</title>
     <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
 </head>
 
 <body>
-    <header>
-        <img src="images/CareBridge Healthcare Logo (1).png" alt="logo of the online shop" id="logo">
-        <ul id="heading">
-            <li><a href="#home">Home</a></li>
-            <li><a href="shop.html">Shop</a></li>
-            <li><a href="">Catogeries</a></li>
-            <li><a href="#about">About Us</a></li>
-        </ul>
-    </header>
+    /*added a search bar , fav and cart*/
+
+    <div class="header-actions">
+        <header>
+            <img src="images/CareBridge Healthcare Logo (1).png" alt="CareBridge logo" id="logo">
+
+            <div class="header-actions">
+
+                <div class="search-bar">
+                    <input type="search" id="search" placeholder="search your product">
+
+                    <button type="button" id="search-btn">
+                        <span class="search-icon"></span>
+                    </button>
+                </div>
+
+                <div class="header-icons">
+                    <a href="favorite_items.html" class="heart-icon">♥</a>
+                    <a href="cart.html" class="cart-icon">🛒</a>
+                </div>
+
+            </div>
+
+            <ul id="heading">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="">Categories</a></li>
+                <li><a href="#about">About Us</a></li>
+            </ul>
+        </header>
+
+    </div>
 
     <div id="home">
         <div>
@@ -25,7 +49,7 @@
             <p>Discover a world of healthcare essentials in one place. From everyday wellness products and personal care
                 to first-aid supplies and medical essentials, CareBridge connects you with the products you need to take
                 better care of yourself and your loved ones.</p>
-            <span>Shop Now →</span>
+            <a href="shop.html"><span>Shop Now →</span></a>
         </div>
         <img src="images/Friendly Pharmacist Presenting Medicine.png" alt="" id="asian">
     </div>
@@ -52,50 +76,70 @@
     </div>
 
     <div id="featured">
-        <h3>FEATURED PRODUCTS</h3>
+        <h3>FEATURED CATEGORIES</h3>
         <span id="viewall">VIEW ALL</span>
         <div class="feature" id="feature">
+            <a href="shop.html#medications">
+                <div class="product">
+                    <img src="images/medicine.jpg" alt="medicine">
+                    <h6>medications</h6>
+
+                </div>
+            </a>
+            <a href="shop.html#skincare">
+                <div class="product">
+                    <img src="images/skincare.jpg" alt="skincare products">
+                    <h6>skincare</h6>
+
+                </div>
+            </a><a href="shop.html#hair_care">
+                <div class="product">
+                    <img src="images/hair care.jpg" alt="hair care products">
+                    <h6>hair care</h6>
+                </div>
+            </a> <a href="shop.html#body_care">
+                <div class="product">
+                    <img src="images/body care.jpg" alt="body care products">
+                    <h6>body care</h6>
+                </div>
+            </a> <a href="shop.html#makeup">
+                <div class="product">
+                    <img src="images/makeup.jpg" alt="makeup products">
+                    <h6>makeup </h6>
+                </div>
+            </a> <a href="shop.html#oral_care">
+                <div id="view_all_items">
+
+                    <div class="product">
+                        <img src="images/oral care.jpg" alt="oral care products">
+                        <h6>oral care</h6>
+                    </div>
+            </a> <a href="shop.html#first_aid">
+                <div class="product">
+                    <img src="images/first aid.jpg" alt="first aid">
+                    <h6>first aid and medical supplies</h6>
+                </div>
+            </a> <a href="shop.html#baby_care">
+                <div class="product">
+                    <img src="images/baby care.jpg" alt="baby care">
+                    <h6>baby care</h6>
+                </div>
+            </a> <a href="shop.html#nutrition">
+                <div class="product">
+                    <img src="images/nutrition.jpg" alt="nutrition and wellness">
+                    <h6>nutrition and wellness</h6>
+                </div>
+            </a>
             <div class="product">
-                <img src="images/asain girl.jpg" alt="">
-                <h6>Panadol</h6>
-                <span id="price">$10.00</span>
-                <button class="addtocart">ADD TO CART</button>
-                <input type="checkbox" id="heart-check" class="heart-checkbox">
-                <label for="heart-check" class="heart-label">&#10084;</label>
+                <img src="images/hygiene.jpeg" alt="personal hygiene">
+                <h6>personal hygiene</h6>
             </div>
-            <div class="product">
-                <img src="images/asain girl.jpg" alt="">
-                <h6>Panadol</h6>
-                <span id="price">$10.00</span>
-                <button class="addtocart">ADD TO CART</button>
-                <input type="checkbox" id="heart-check" class="heart-checkbox">
-                <label for="heart-check" class="heart-label">&#10084;</label>
-            </div>
-            <div class="product">
-                <img src="images/asain girl.jpg" alt="">
-                <h6>Panadol</h6>
-                <span id="price">$10.00</span>
-                <button class="addtocart">ADD TO CART</button>
-                <input type="checkbox" id="heart-check" class="heart-checkbox">
-                <label for="heart-check" class="heart-label">&#10084;</label>
-            </div>
-            <div class="product">
-                <img src="images/asain girl.jpg" alt="">
-                <h6>Panadol</h6>
-                <span id="price">$10.00</span>
-                <button class="addtocart">ADD TO CART</button>
-                <input type="checkbox" id="heart-check" class="heart-checkbox">
-                <label for="heart-check" class="heart-label">&#10084;</label>
-            </div>
-            <div class="product">
-                <img src="images/asain girl.jpg" alt="">
-                <h6>Panadol</h6>
-                <span id="price">$10.00</span>
-                <button class="addtocart">ADD TO CART</button>
-                <input type="checkbox" id="heart-check" class="heart-checkbox">
-                <label for="heart-check" class="heart-label">&#10084;</label>
-            </div>
+
+
+
+
         </div>
+    </div>
     </div>
 
     <footer id="about">
