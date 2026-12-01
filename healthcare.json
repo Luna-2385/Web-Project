@@ -1,0 +1,232 @@
+[{
+    "Name": "Panadol",
+    "category": "Pain Relief",
+    "description": "Panadol is a brand of paracetamol, used to relieve pain and reduce fever.",
+    "dosage": "500mg every 4-6 hours as needed, not exceeding 4g per day.",
+    "side_effects": ["Nausea", "Allergic reactions", "Liver damage with overdose"],
+    "precautions": ["Consult a doctor if you have liver disease", "Avoid alcohol while taking Panadol", "Do not exceed recommended dosage"],
+    "added-to-cart": false,
+    "price": 5.99
+},
+{
+    "Name": "Magnesium B6",
+    "category": "Vitamins & Supplements",
+    "description": "A supplement containing magnesium and vitamin B6, used to support nerve function and muscle health.",
+    "dosage": "Take one tablet daily with food, or as directed by a healthcare provider.",
+    "side_effects": ["Nausea", "Diarrhea", "Stomach cramps"],
+    "precautions": ["Consult a doctor before use if you have kidney disease", "Do not exceed the recommended dosage"],
+    "added-to-cart": false,
+    "price": 8.99
+},
+{
+    "Name": "Cosmaline Shampoo-Dried hair/Damaged hair",
+    "category": "Hair Care",
+    "description": "A gentle shampoo for daily use, suitable for all hair types.",
+    "dosage": "Apply to wet hair, massage gently, and rinse thoroughly.",
+    "side_effects": ["Mild scalp irritation", "Allergic reactions (rare)"],
+    "precautions": ["Avoid contact with eyes", "Discontinue use if irritation occurs"],
+    "added-to-cart": false,
+    "price": 6.99
+},
+{
+    "Name": "Cosmaline Shampoo-colored hair",
+    "category": "Hair Care",
+    "description": "A gentle shampoo for daily use, suitable for all hair types.",
+    "dosage": "Apply to wet hair, massage gently, and rinse thoroughly.",
+    "side_effects": ["Mild scalp irritation", "Allergic reactions (rare)"],
+    "precautions": ["Avoid contact with eyes", "Discontinue use if irritation occurs"],
+    "added-to-cart": false,
+    "price": 6.99
+},
+{
+    "Name": "Cosmaline Shampoo-anti-dandruff",
+    "category": "Hair Care",
+    "description": "A gentle shampoo for daily use, suitable for all hair types.",
+    "dosage": "Apply to wet hair, massage gently, and rinse thoroughly.",
+    "side_effects": ["Mild scalp irritation", "Allergic reactions (rare)"],
+    "precautions": ["Avoid contact with eyes", "Discontinue use if irritation occurs"],
+    "added-to-cart": false,
+    "price": 6.99
+},
+{
+    "Name": "Cosmaline conditioner-anti-dandruff",
+    "category": "Hair Care",
+    "description": "A gentle conditioner for daily use, suitable for all hair types.",
+    "dosage": "Apply to damp hair after shampooing, leave on for a few minutes, then rinse thoroughly.",
+    "side_effects": ["Mild scalp irritation", "Allergic reactions (rare)"],
+    "precautions": ["Avoid contact with eyes", "Discontinue use if irritation occurs"],
+    "added-to-cart": false,
+    "price": 7.99
+},
+{
+    "Name": "Cosmaline conditioner-colored hair",
+    "category": "Hair Care",
+    "description": "A gentle conditioner for daily use, suitable for all hair types.",
+    "dosage": "Apply to damp hair after shampooing, leave on for a few minutes, then rinse thoroughly.",
+    "side_effects": ["Mild scalp irritation", "Allergic reactions (rare)"],
+    "precautions": ["Avoid contact with eyes", "Discontinue use if irritation occurs"],
+    "added-to-cart": false,
+    "price": 7.99
+},
+{
+    "Name": "Cosmaline conditioner-Dried hair/Damaged hair",
+    "category": "Hair Care",
+    "description": "A gentle conditioner for daily use, suitable for all hair types.",
+    "dosage": "Apply to damp hair after shampooing, leave on for a few minutes, then rinse thoroughly.",
+    "side_effects": ["Mild scalp irritation", "Allergic reactions (rare)"],
+    "precautions": ["Avoid contact with eyes", "Discontinue use if irritation occurs"],
+    "added-to-cart": false,
+    "price": 7.99
+},
+{
+    "Name": "Cosmaline hair mask-Dried hair/Damaged hair",
+    "category": "Hair Care",
+    "description": "A nourishing hair mask for deep conditioning, suitable for all hair types.",
+    "dosage": "Apply to damp hair after shampooing, leave on for a few minutes, then rinse thoroughly.",
+    "side_effects": ["Mild scalp irritation", "Allergic reactions (rare)"],
+    "precautions": ["Avoid contact with eyes", "Discontinue use if irritation occurs"],
+    "added-to-cart": false,
+    "price": 8.99
+},
+{
+    "Name": "Cosmaline hair mask-colored hair",
+    "category": "Hair Care",
+    "description": "A nourishing hair mask for deep conditioning, suitable for all hair types.",
+    "dosage": "Apply to damp hair after shampooing, leave on for a few minutes, then rinse thoroughly.",
+    "side_effects": ["Mild scalp irritation", "Allergic reactions (rare)"],
+    "precautions": ["Avoid contact with eyes", "Discontinue use if irritation occurs"],
+    "added-to-cart": false,
+    "price": 8.99
+},
+{
+    "Name": "Johnson's Baby Hair Shampoo",
+    "category": "Hair Care",
+    "description": "A gentle shampoo for daily use, suitable for all hair types.",
+    "dosage": "Apply to wet hair, massage gently, and rinse thoroughly.",
+    "side_effects": ["Mild scalp irritation", "Allergic reactions (rare)"],
+    "precautions": ["Avoid contact with eyes", "Discontinue use if irritation occurs"],
+    "added-to-cart": false,
+    "price": 6.99
+},
+{
+    "Name": "LifeBoy Shampoo",
+    "category": "Hair Care",
+    "description": "A gentle shampoo for daily use, suitable for all hair types.",
+    "dosage": "Apply to wet hair, massage gently, and rinse thoroughly.",
+    "side_effects": ["Mild scalp irritation", "Allergic reactions (rare)"],
+    "precautions": ["Avoid contact with eyes", "Discontinue use if irritation occurs"],
+    "added-to-cart": false,
+    "price": 6.99
+},
+{
+    "Name": "LoreaL Shampoo",
+    "category": "Hair Care",
+    "description": "A gentle shampoo for daily use, suitable for all hair types.",
+    "dosage": "Apply to wet hair, massage gently, and rinse thoroughly.",
+    "side_effects": ["Mild scalp irritation", "Allergic reactions (rare)"],
+    "precautions": ["Avoid contact with eyes", "Discontinue use if irritation occurs"],
+    "added-to-cart": false,
+    "price": 6.99
+},
+{
+    "Name": "Garnier Vitamin C Face Serum",
+    "category": "Skincare",
+    "description": "A vitamin C serum for brightening and protecting the skin.",
+    "dosage": "Apply a small amount to clean, dry skin, avoiding the eye area.",
+    "side_effects": ["Mild skin irritation", "Allergic reactions (rare)"],
+    "precautions": ["Avoid contact with eyes", "Discontinue use if irritation occurs"],
+    "added-to-cart": false,
+    "price": 12.99
+},
+{
+    "Name": "Nivea Body Lotion",
+    "category": "Skincare",
+    "description": "A moisturizing lotion for daily use, suitable for all skin types.",
+    "dosage": "Apply to clean, dry skin, massaging gently until absorbed.",
+    "side_effects": ["Mild skin irritation", "Allergic reactions (rare)"],
+    "precautions": ["Avoid contact with eyes", "Discontinue use if irritation occurs"],
+    "added-to-cart": false,
+    "price": 7.99
+},
+{
+    "Name": "Dove Body Wash",
+    "category": "Skincare",
+    "description": "A gentle body wash for daily use, suitable for all skin types.",
+    "dosage": "Apply to wet skin, massage gently, and rinse thoroughly.",
+    "side_effects": ["Mild skin irritation", "Allergic reactions (rare)"],
+    "precautions": ["Avoid contact with eyes", "Discontinue use if irritation occurs"],
+    "added-to-cart": false,
+    "price": 8.99
+},
+{
+    "Name": "Head & Shoulders Anti-Dandruff Shampoo",
+    "category": "Hair Care",
+    "description": "A gentle shampoo for daily use, suitable for all hair types.",
+    "dosage": "Apply to wet hair, massage gently, and rinse thoroughly.",
+    "side_effects": ["Mild scalp irritation", "Allergic reactions (rare)"],
+    "precautions": ["Avoid contact with eyes", "Discontinue use if irritation occurs"],
+    "added-to-cart": false,
+    "price": 6.99
+},
+{
+    "Name": "Garnier micellar water",
+    "category": "Skincare",
+    "description": "A gentle cleanser for daily use, suitable for all skin types.",
+    "dosage": "Apply to a cotton pad and swipe over the face, avoiding the eye area.",
+    "side_effects": ["Mild skin irritation", "Allergic reactions (rare)"],
+    "precautions": ["Avoid contact with eyes", "Discontinue use if irritation occurs"],
+    "added-to-cart": false,
+    "price": 5.99
+},
+{
+    "Name": "Nivea face cream",
+    "category": "Skincare",
+    "description": "A moisturizing cream for daily use, suitable for all skin types.",
+    "dosage": "Apply to clean, dry skin, massaging gently until absorbed.",
+    "side_effects": ["Mild skin irritation", "Allergic reactions (rare)"],
+    "precautions": ["Avoid contact with eyes", "Discontinue use if irritation occurs"],
+    "added-to-cart": false,
+    "price": 7.99
+},
+{
+    "Name": "Dove face wash",
+    "category": "Skincare",
+    "description": "A gentle face wash for daily use, suitable for all skin types.",
+    "dosage": "Apply to wet skin, massage gently, and rinse thoroughly.",
+    "side_effects": ["Mild skin irritation", "Allergic reactions (rare)"],
+    "precautions": ["Avoid contact with eyes", "Discontinue use if irritation occurs"],
+    "added-to-cart": false,
+    "price": 6.99
+},
+{
+    
+    "Name": "L'Oreal face mask",
+    "category": "Skincare",
+    "description": "A nourishing face mask for deep conditioning, suitable for all skin types.",
+    "dosage": "Apply to clean, dry skin, leave on for a few minutes, then rinse thoroughly.",
+    "side_effects": ["Mild skin irritation", "Allergic reactions (rare)"],
+    "precautions": ["Avoid contact with eyes", "Discontinue use if irritation occurs"],
+    "added-to-cart": false,
+    "price": 8.99
+},
+{
+    "Name": "Garnier face scrub",
+    "category": "Skincare",
+    "description": "A gentle face scrub for daily use, suitable for all skin types.",
+    "dosage": "Apply to wet skin, massage gently, and rinse thoroughly.",
+    "side_effects": ["Mild skin irritation", "Allergic reactions (rare)"],
+    "precautions": ["Avoid contact with eyes", "Discontinue use if irritation occurs"],
+    "added-to-cart": false,
+    "price": 7.99
+},
+{
+    "Name": "Nivea face serum",
+    "category": "Skincare",
+    "description": "A vitamin C serum for brightening and protecting the skin.",
+    "dosage": "Apply a small amount to clean, dry skin, avoiding the eye area.",
+    "side_effects": ["Mild skin irritation", "Allergic reactions (rare)"],
+    "precautions": ["Avoid contact with eyes", "Discontinue use if irritation occurs"],
+    "added-to-cart": false,
+    "price": 12.99
+}
+]

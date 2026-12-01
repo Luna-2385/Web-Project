@@ -5,70 +5,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CareBridge</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
     <script src="script.js" defer></script>
 </head>
 
 <body>
 
-    <!-- <header>
-        <img src="images/CareBridge Healthcare Logo (1).png" alt="CareBridge logo" id="logo">
-
-        <div class="header-actions">
-
-            <div class="search-bar">
-                <input type="search" id="search" placeholder="search your product">
-
-                <button type="button" id="search-btn">
-                    <span class="search-icon"></span>
-                </button>
-            </div>
-
-            <div class="header-icons">
-                <a href="favorite_items.html" class="heart-icon" aria-label="Favorite items">♥</a>
-                <a href="cart.html" class="cart-icon" aria-label="Shopping cart">🛒</a>
-            </div>
-
-        </div>
-
-        <ul id="heading">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="shop.html">Shop</a></li>
-            <li><a href="">Categories</a></li>
-            <li><a href="#FAQ">FAQ</a></li>
-        </ul>
-    </header> -->
-    <!-- <header>
-    <div class="announcement">
-        Your health, our priority | Free delivery on orders above $40
-    </div>
-
-    <div class="main-header">
-
-        <div class="logo">
-            <img src="images/CareBridge Healthcare Logo (1).png" alt="CareBridge">
-        </div>
-
-        <div class="search">
-            <input type="text" placeholder="Search medicines, pharmacies...">
-            <button>Search</button>
-        </div>
-
-        <div class="header-icons">
-            <a href="#">Login</a>
-            <a href="#">Cart</a>
-        </div>
-
-    </div>
-
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="medicines.html">Medicines</a>
-        <a href="pharmacies.html">Pharmacies</a>
-        <a href="about.html">About Us</a>
-        <a href="contact.html">Contact Us</a>
-    </nav>
-</header> -->
 
 <header>
 
@@ -83,13 +28,15 @@
             </div>
 
             <div class="search">
-                <input type="text" placeholder="Search medicines, pharmacies...">
-                <button>Search</button>
+                <input type="search" placeholder="Search healthcare products..." aria-label="Search products" aria-controls="search-results" aria-expanded="false">
+                <button type="button">Search</button>
+                <div class="search-results" id="search-results" aria-label="Search suggestions" hidden></div>
             </div>
 
             <div class="header-icons">
-                <a href="#">Login</a>
-                <a href="#">Cart</a>
+                <a href="login.html">Login</a>
+                <a href="favorite_items.html">Favorites</a>
+                <a href="cart.html">Cart</a>
             </div>
 
         </div>
@@ -99,193 +46,145 @@
             <a href="index.html">Home</a>
 
             <div class="nav-item">
-                <a href="medicines.html">Medicines</a>
+                <a href="shop.html#medications">Healthcare</a>
 
                 <div class="dropdown">
 
                     <div class="dropdown-column">
                         <h3>By Category</h3>
-                        <a href="#">Pain Relief</a>
-                        <a href="#">Vitamins</a>
-                        <a href="#">Cold & Flu</a>
-                        <a href="#">Skincare</a>
+                        <a href="shop.html#medications">Pain Relief</a>
+                        <a href="shop.html#nutrition">Vitamins</a>
+                        <a href="shop.html#medications">Cold &amp; Flu</a>
+                        <a href="shop.html#skincare">Skincare</a>
                     </div>
 
                     <div class="dropdown-column">
                         <h3>By Need</h3>
-                        <a href="#">Daily Essentials</a>
-                        <a href="#">First Aid</a>
-                        <a href="#">Personal Care</a>
-                        <a href="#">Health Products</a>
+                        <a href="shop.html#personal_hygiene">Daily Essentials</a>
+                        <a href="shop.html#first_aid">First Aid</a>
+                        <a href="shop.html#body_care">Personal Care</a>
+                        <a href="shop.html#nutrition">Health Products</a>
                     </div>
 
                     <div class="dropdown-column">
                         <h3>Explore</h3>
-                        <a href="#">All Medicines</a>
-                        <a href="#">Popular Products</a>
-                        <a href="#">New Arrivals</a>
+                        <a href="shop.html#medications">Healthcare Products</a>
+                        <a href="shop.html#medications">Popular Products</a>
+                        <a href="shop.html#medications">New Arrivals</a>
                     </div>
 
                 </div>
             </div>
 
-            <div class="nav-item">
-                <a href="pharmacies.html">Pharmacies</a>
-
-                <div class="dropdown">
-
-                    <div class="dropdown-column">
-                        <h3>Find Pharmacies</h3>
-                        <a href="#">Nearby Pharmacies</a>
-                        <a href="#">All Pharmacies</a>
-                        <a href="#">24/7 Pharmacies</a>
-                    </div>
-
-                    <div class="dropdown-column">
-                        <h3>Services</h3>
-                        <a href="#">Medicine Availability</a>
-                        <a href="#">Delivery Services</a>
-                        <a href="#">Contact a Pharmacy</a>
-                    </div>
-
-                </div>
-            </div>
-
-            <a href="about.html">About Us</a>
-            <a href="contact.html">Contact Us</a>
+            <a href="index.html#about">About Us</a>
 
         </nav>
 
     </header>
 
 
-    <div id="home">
+    <div id="home" class="container-fluid">
         <div>
+            <p class="hero-eyebrow">YOUR EVERYDAY WELLNESS PARTNER</p>
             <h2>Your health, made easier</h2>
             <p>Discover a world of healthcare essentials in one place. From everyday wellness products and personal care
                 to first-aid supplies and medical essentials, CareBridge connects you with the products you need to take
                 better care of yourself and your loved ones.</p>
-            <a href="shop.html"><span>Shop Now →</span></a>
+            <a href="shop.html" class="btn btn-light btn-lg">Shop Now →</a>
+            <div class="hero-points" aria-label="CareBridge highlights">
+                <span>Everyday essentials</span>
+                <span>Wellness made simple</span>
+            </div>
         </div>
-        <img src="images/Friendly Pharmacist Presenting Medicine.png" alt="" id="asian">
+        <figure class="hero-visual">
+            <img src="images/Friendly Pharmacist Presenting Medicine.png" alt="Friendly pharmacist presenting a medicine product" id="asian">
+            <figcaption class="hero-note">
+                <span class="hero-note-mark" aria-hidden="true">✓</span>
+                <span><strong>Care, made simple</strong><small>Find what you need in one place</small></span>
+            </figcaption>
+        </figure>
     </div>
 
-    <div id="brands">
-        <img src="logos/avene.jpeg" alt="">
-        <img src="logos/bioderma logo.png" alt="">
-        <img src="logos/cosmaline.jpeg" alt="">
-        <img src="logos/colgate logo.jpeg" alt="">
-        <img src="logos/cera ve logo.png" alt="">
-        <img src="logos/cetaphil logo.jpeg" alt="">
-        <img src="logos/dali logo.jpeg" alt="">
-        <img src="logos/elsada logo.jpeg" alt="">
-        <img src="logos/garnier logo.jpeg" alt="">
-        <img src="logos/johnson logo.jpeg" alt="">
-        <img src="logos/laroche-posay logo.jpeg" alt="">
-        <img src="logos/labello logo.png" alt="">
-        <img src="logos/lifeboy.jpeg" alt="">
-        <img src="logos/loreal logo.png" alt="">
-        <img src="logos/neutregena logo.png" alt="">
-        <img src="logos/optimal logo.png" alt="">
-        <img src="logos/the ordinary logo.png" alt="">
-        <img src="logos/vasline logo.jpeg" alt="">
-    </div>
-
-    <div id="featured">
-        <h3>FEATURED CATEGORIES</h3>
-        <span id="viewall">VIEW ALL</span>
-        <div class="feature" id="feature">
-            <a href="shop.html#medications">
-                <div class="category_card">
-                    <img src="images/medicine.jpg" alt="medicine">
-                    <h6>medications</h6>
-
-                </div>
-            </a>
-            <a href="shop.html#skincare">
-                <div class="category_card">
-                    <img src="images/skincare.jpg" alt="skincare products">
-                    <h6>skincare</h6>
-
-                </div>
-            </a>
-            <a href="shop.html#hair_care">
-                <div class="category_card">
-                    <img src="images/hair care.jpg" alt="hair care products">
-                    <h6>hair care</h6>
-                </div>
-            </a>
-            <a href="shop.html#body_care">
-                <div class="category_card">
-                    <img src="images/body care.jpg" alt="body care products">
-                    <h6>body care</h6>
-                </div>
-            </a>
-            <a href="shop.html#makeup">
-                <div class="category_card">
-                    <img src="images/makeup.jpg" alt="makeup products">
-                    <h6>makeup </h6>
-                </div>
-            </a>
-            <a href="shop.html#oral_care">
-                <div id="view_all_items">
-
-                    <div class="category_card">
-                        <img src="images/oral care.jpg" alt="oral care products">
-                        <h6>oral care</h6>
-                    </div>
-            </a>
-            <a href="shop.html#first_aid">
-                <div class="category_card">
-                    <img src="images/first aid.jpg" alt="first aid">
-                    <h6>first aid and medical supplies</h6>
-                </div>
-            </a>
-            <a href="shop.html#baby_care">
-                <div class="category_card">
-                    <img src="images/baby care.jpg" alt="baby care">
-                    <h6>baby care</h6>
-                </div>
-            </a>
-            <a href="shop.html#nutrition">
-                <div class="category_card">
-                    <img src="images/nutrition.jpg" alt="nutrition and wellness">
-                    <h6>nutrition and wellness</h6>
-                </div>
-            </a>
-            <a href="shop.html#personal_hygiene">
-                <div class="category_card">
-                    <img src="images/hygiene.jpeg" alt="personal hygiene">
-                    <h6>personal hygiene</h6>
-                </div>
-            </a>
-
-
-
-
-        </div>
-    </div>
-    </div>
-    <section id="FAQ" style="color: var(--navy);">
-        <h2>FREQUENTLY ASKED QUESTIONS</h2>
-        <details>
-            <summary>How can I place an order?</summary>
-            <p>You can browse our products, add your desired items to the cart, and proceed to checkout.</p>
-        </details>
+    <section id="featured" aria-labelledby="featured-title">
+        <div class="featured-heading">
+            <div>
+                <p class="featured-kicker">FIND WHAT YOU NEED</p>
+                <h2 id="featured-title">Shop by category</h2>
+                <p class="featured-intro">Explore everyday essentials and wellness products.</p>
+            </div>
+            <a class="featured-shop-link" href="shop.html">View all products <span aria-hidden="true">→</span></a>
         </div>
 
-        <div class="faq-item">
-            <details>
-                <summary>Do you offer delivery?</summary>
-                <p>Yes! We offer delivery to make accessing your healthcare essentials easier.</p>
-            </details>
+        <div class="featured-category-grid">
+            <a class="featured-category-card" href="shop.html#medications">
+                <img src="images/medicine.jpg" alt="">
+                <span>Healthcare</span>
+            </a>
+            <a class="featured-category-card" href="shop.html#skincare">
+                <img src="images/skincare.jpg" alt="">
+                <span>Skincare</span>
+            </a>
+            <a class="featured-category-card" href="shop.html#hair_care">
+                <img src="images/hair care.jpg" alt="">
+                <span>Hair care</span>
+            </a>
+            <a class="featured-category-card" href="shop.html#body_care">
+                <img src="images/body care.jpg" alt="">
+                <span>Body care</span>
+            </a>
+            <a class="featured-category-card" href="shop.html#makeup">
+                <img src="images/makeup.jpg" alt="">
+                <span>Makeup</span>
+            </a>
+            <a class="featured-category-card" href="shop.html#oral_care">
+                <img src="images/oral care.jpg" alt="">
+                <span>Oral care</span>
+            </a>
+            <a class="featured-category-card" href="shop.html#first_aid">
+                <img src="images/first aid.jpg" alt="">
+                <span>First aid</span>
+            </a>
+            <a class="featured-category-card" href="shop.html#baby_care">
+                <img src="images/baby care.jpg" alt="">
+                <span>Baby care</span>
+            </a>
+            <a class="featured-category-card" href="shop.html#nutrition">
+                <img src="images/nutrition.jpg" alt="">
+                <span>Nutrition and wellness</span>
+            </a>
+            <a class="featured-category-card" href="shop.html#personal_hygiene">
+                <img src="images/hygiene.jpeg" alt="">
+                <span>Personal hygiene</span>
+            </a>
         </div>
+    </section>
 
-        <div class="faq-item">
-            <details>
-                <summary>How can I contact CareBridge?</summary>
-                <p>You can reach us through our Contact Us page.</p>
-            </details>
+    <section class="brands-section" aria-labelledby="brands-title">
+        <div class="brands-heading">
+            <p class="brands-kicker">EVERYDAY CARE FROM THE BRANDS YOU KNOW</p>
+            <h2 id="brands-title">Trusted healthcare brands</h2>
+            <p>Quality care from familiar names, all in one place.</p>
+        </div>
+        <div id="brands">
+            <img src="logos/avene.jpeg" alt="Avene">
+            <img src="logos/bioderma logo.png" alt="Bioderma">
+            <img src="logos/cosmaline.jpeg" alt="Cosmaline">
+            <img src="logos/colgate logo.jpeg" alt="Colgate">
+            <img src="logos/cera ve logo.png" alt="CeraVe">
+            <img src="logos/cetaphil logo.jpeg" alt="Cetaphil">
+            <img src="logos/dali logo.jpeg" alt="Dali">
+            <img src="logos/elsada logo.jpeg" alt="Elsada">
+            <img src="logos/garnier logo.jpeg" alt="Garnier">
+            <img src="logos/johnson logo.jpeg" alt="Johnson">
+            <img src="logos/laroche-posay logo.jpeg" alt="La Roche-Posay">
+            <img src="logos/labello logo.png" alt="Labello">
+            <img src="logos/lifeboy.jpeg" alt="Lifebuoy">
+            <img src="logos/loreal logo.png" alt="L'Oreal">
+            <img src="logos/neutregena logo.png" alt="Neutrogena">
+            <img src="logos/optimal logo.png" alt="Optimal">
+            <img src="logos/the ordinary logo.png" alt="The Ordinary">
+            <img src="logos/vasline logo.jpeg" alt="Vaseline">
+        </div>
     </section>
 
     <footer id="about">
@@ -293,11 +192,26 @@
             <h3>CareBridge</h3>
             <p>Your connection to everyday care.</p>
         </div>
-
         <div class="footer-links">
-            <a href="about.html">About Us</a>
-            <a href="contact.html">Contact Us</a>
+            <a href="index.html#about">About Us</a>
         </div>
+        <section id="FAQ" class="footer-faq" aria-labelledby="faq-title">
+            <h2 id="faq-title">Frequently asked questions</h2>
+            <div class="footer-faq-grid">
+                <details>
+                    <summary>How can I place an order?</summary>
+                    <p>Browse our products, add your desired items to the cart, and proceed to checkout.</p>
+                </details>
+                <details>
+                    <summary>Do you offer delivery?</summary>
+                    <p>Yes! We offer delivery to make accessing your healthcare essentials easier.</p>
+                </details>
+                <details>
+                    <summary>How can I find a product?</summary>
+                    <p>Browse a category from the Healthcare menu or search by product name.</p>
+                </details>
+            </div>
+        </section>
         <p>&copy; 2026 CareBridge. All rights reserved.</p>
     </footer>
 </body>
