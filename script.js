@@ -25,6 +25,9 @@ const productSearchList = [
 
 const favoritesKey = "carebridge-favorites";
 const favoriteList = document.getElementById("favorite-list");
+const productDetailsModal = document.getElementById("product-details-modal");
+let healthcareProducts = [];
+let activeProductCard = null;
 
 function readFavorites() {
     try {
@@ -63,17 +66,33 @@ function favoriteFromCard(card) {
     const nameElement = card.querySelector("h6");
     const priceElement = card.querySelector('[id="price"]');
     const category = card.closest(".category");
+    const categoryHeading = category ? category.querySelector("h2") : null;
+    const productIndex = Number(card.dataset.productIndex);
+    const sourceProduct = Number.isInteger(productIndex) ? healthcareProducts[productIndex] : null;
+    const checkbox = card.querySelector(".heart-checkbox");
     const imagePath = card.dataset.favoriteImage || image.getAttribute("src");
     const name = card.dataset.favoriteName || nameElement.textContent.trim() || image.alt;
     const categoryName = card.dataset.favoriteCategory ||
-        (category ? category.querySelector("h2").textContent.trim() : "");
+        (categoryHeading ? categoryHeading.textContent.trim() : "");
+    let isFavorite = false;
+    if (checkbox) {
+        isFavorite = checkbox.checked;
+    } else if (sourceProduct) {
+        isFavorite = sourceProduct.favorite;
+    }
 
     return {
         id: card.dataset.favoriteId || `${category ? category.id : categoryName}:${imagePath}`,
         name: name,
         image: imagePath,
         price: card.dataset.favoritePrice || (priceElement ? priceElement.textContent.trim() : ""),
-        category: categoryName
+        category: categoryName,
+        description: sourceProduct ? sourceProduct.description : "",
+        dosage: sourceProduct ? sourceProduct.dosage : "",
+        side_effects: sourceProduct ? sourceProduct.side_effects : [],
+        precautions: sourceProduct ? sourceProduct.precautions : [],
+        favorite: isFavorite,
+        "added-to-cart": sourceProduct ? sourceProduct["added-to-cart"] : false
     };
 }
 
@@ -171,6 +190,28 @@ function saveCart(cart) {
         alert("Your cart could not be saved in this browser.");
         return false;
     }
+}
+
+function syncHealthcareProductFlags() {
+    const favorites = readFavorites();
+    const cart = readCart();
+
+    healthcareProducts.forEach(function (product) {
+        product.favorite = false;
+        product["added-to-cart"] = false;
+
+        favorites.forEach(function (favorite) {
+            if (favorite.id === product.id) {
+                product.favorite = true;
+            }
+        });
+
+        cart.forEach(function (item) {
+            if (item.id === product.id) {
+                product["added-to-cart"] = true;
+            }
+        });
+    });
 }
 
 function updateCartLink() {
@@ -330,16 +371,23 @@ function renderCart() {
     cartList.appendChild(cartCard);
 }
 
-function addToCart(product, button) {
+function addToCart(product, button, quantity) {
     const cart = readCart();
     const savedProduct = cart.find(function (item) {
         return item.id === product.id;
     });
 
+    const quantityToAdd = quantity === undefined ? 1 : Number(quantity);
+    if (!Number.isInteger(quantityToAdd) || quantityToAdd < 1) {
+        return;
+    }
+
+    product["added-to-cart"] = true;
     if (savedProduct) {
-        savedProduct.quantity += 1;
+        savedProduct.quantity += quantityToAdd;
+        savedProduct["added-to-cart"] = true;
     } else {
-        product.quantity = 1;
+        product.quantity = quantityToAdd;
         cart.push(product);
     }
 
@@ -349,6 +397,7 @@ function addToCart(product, button) {
 
     updateCartLink();
     renderCart();
+    syncHealthcareProductFlags();
 
     const buttonText = button.textContent;
     button.textContent = "ADDED";
@@ -357,19 +406,106 @@ function addToCart(product, button) {
     }, 1000);
 }
 
+function addProductDetail(label, value) {
+    const field = document.createElement("div");
+    field.className = "product-details-field";
+
+    const heading = document.createElement("h3");
+    heading.textContent = label;
+    field.appendChild(heading);
+
+    if (Array.isArray(value)) {
+        const list = document.createElement("ul");
+        value.forEach(function (itemText) {
+            const item = document.createElement("li");
+            item.textContent = itemText;
+            list.appendChild(item);
+        });
+        field.appendChild(list);
+    } else {
+        const text = document.createElement("p");
+        text.textContent = value || "Not provided";
+        field.appendChild(text);
+    }
+
+    productDetailsModal.querySelector(".product-details-content").appendChild(field);
+}
+
+function openProductDetails(card) {
+    if (!productDetailsModal) {
+        return;
+    }
+
+    const productIndex = Number(card.dataset.productIndex);
+    const product = healthcareProducts[productIndex];
+    if (!product) {
+        return;
+    }
+
+    const content = productDetailsModal.querySelector(".product-details-content");
+    const title = document.createElement("h2");
+    title.id = "product-details-title";
+    title.textContent = product.Name;
+
+    const image = document.createElement("img");
+    image.className = "product-details-image";
+    image.src = product.image;
+    image.alt = product.Name;
+
+    const price = document.createElement("p");
+    price.className = "product-details-price";
+    price.textContent = `$${Number(product.price).toFixed(2)}`;
+
+    content.textContent = "";
+    content.appendChild(image);
+    content.appendChild(title);
+    content.appendChild(price);
+
+    const category = document.createElement("span");
+    category.className = "product-details-category";
+    category.textContent = product.category;
+    content.appendChild(category);
+
+    addProductDetail("Description", product.description);
+    addProductDetail("Dosage", product.dosage);
+    addProductDetail("Side effects", product.side_effects);
+    addProductDetail("Precautions", product.precautions);
+
+    activeProductCard = card;
+    productDetailsModal.querySelector(".product-details-quantity-value").textContent = "1";
+    productDetailsModal.hidden = false;
+    productDetailsModal.querySelector(".product-details-close").focus();
+}
+
+function closeProductDetails() {
+    if (!productDetailsModal || productDetailsModal.hidden) {
+        return;
+    }
+
+    productDetailsModal.hidden = true;
+    if (activeProductCard) {
+        activeProductCard.focus();
+    }
+    activeProductCard = null;
+}
+
 function searchProducts(searchTerm) {
     const categories = document.querySelectorAll(".category:not(.favorite-page)");
     const searchText = searchTerm.toLowerCase();
     let foundProducts = 0;
 
     categories.forEach(function (category) {
-        const categoryName = category.querySelector("h2").textContent;
+        const categoryHeading = category.querySelector("h2");
+        const categoryName = categoryHeading ? categoryHeading.textContent : "";
         let visibleProducts = 0;
 
         category.querySelectorAll(".product").forEach(function (product) {
             const name = product.querySelector("h6").textContent;
             const imageText = product.querySelector("img").alt;
-            const productText = `${name} ${imageText} ${categoryName}`.toLowerCase();
+            const productText = (
+                `${name} ${imageText} ${categoryName} ` +
+                `${product.dataset.favoriteCategory || ""} ${product.dataset.searchText || ""}`
+            ).toLowerCase();
             const matches = searchText === "" || productText.includes(searchText);
 
             product.hidden = !matches;
@@ -390,7 +526,8 @@ function searchProducts(searchTerm) {
 
 function runSearch() {
     const searchTerm = searchInput.value.trim();
-    const shopPage = document.getElementById("medications");
+    const shopPage = document.getElementById("product-list") ||
+        document.getElementById("medications");
 
     hideSearchResults();
 
@@ -429,7 +566,8 @@ function addSearchSuggestion(title, description, link) {
 
 function showSearchSuggestions(searchTerm) {
     const searchText = searchTerm.toLowerCase();
-    const shopPage = document.getElementById("medications");
+    const shopPage = document.getElementById("product-list") ||
+        document.getElementById("medications");
     const categories = document.querySelectorAll(".category:not(.favorite-page)");
     const categorySuggestions = [
         { name: "Healthcare", id: "medications" },
@@ -456,7 +594,8 @@ function showSearchSuggestions(searchTerm) {
                 return;
             }
 
-            const categoryName = category.querySelector("h2").textContent.trim();
+            const categoryHeading = category.querySelector("h2");
+            const categoryName = categoryHeading ? categoryHeading.textContent.trim() : "";
             category.querySelectorAll(".product").forEach(function (product) {
                 if (suggestionCount >= 5) {
                     return;
@@ -465,13 +604,16 @@ function showSearchSuggestions(searchTerm) {
                 const imageText = product.querySelector("img").alt;
                 const heading = product.querySelector("h6").textContent.trim();
                 const name = imageText.trim() || heading;
-                const productText = `${heading} ${imageText} ${categoryName}`.toLowerCase();
+                const productText = (
+                    `${heading} ${imageText} ${categoryName} ` +
+                    `${product.dataset.favoriteCategory || ""} ${product.dataset.searchText || ""}`
+                ).toLowerCase();
                 const productKey = name.toLowerCase() + ":" + category.id;
 
                 if (productText.includes(searchText) && !shownProducts[productKey]) {
                     shownProducts[productKey] = true;
                     const productLink = "shop.html?search=" +
-                        encodeURIComponent(name) + "#" + category.id;
+                        encodeURIComponent(name) + (category.id ? "#" + category.id : "");
                     addSearchSuggestion(name, categoryName, productLink);
                     suggestionCount += 1;
                 }
@@ -509,31 +651,43 @@ function showSearchSuggestions(searchTerm) {
     searchInput.setAttribute("aria-expanded", "true");
 }
 
-const savedFavorites = readFavorites();
-const favoriteIdCounts = Object.create(null);
+function initializeFavoriteButtons() {
+    const savedFavorites = readFavorites();
+    const favoriteIdCounts = Object.create(null);
 
-document.querySelectorAll(".heart-checkbox").forEach(function (checkbox, index) {
-    const card = checkbox.closest(".product");
-    const label = checkbox.nextElementSibling;
-    const category = card.closest(".category");
-    const imagePath = card.querySelector("img").getAttribute("src");
-    const baseId = `${category ? category.id : ""}:${imagePath}`;
-    const occurrence = favoriteIdCounts[baseId] || 0;
-    favoriteIdCounts[baseId] = occurrence + 1;
+    document.querySelectorAll(".heart-checkbox").forEach(function (checkbox, index) {
+        const card = checkbox.closest(".product");
+        if (!card) {
+            return;
+        }
 
-    card.dataset.favoriteId = `${baseId}:${occurrence}`;
-    const favorite = favoriteFromCard(card);
+        const label = checkbox.nextElementSibling;
+        const category = card.closest(".category");
+        const image = card.querySelector("img");
+        const imagePath = card.dataset.favoriteImage || (image ? image.getAttribute("src") : "");
+        const baseId = card.dataset.favoriteId ||
+            `${category ? category.id : ""}:${imagePath}`;
+        const occurrence = favoriteIdCounts[baseId] || 0;
+        favoriteIdCounts[baseId] = occurrence + 1;
 
-    checkbox.id = `favorite-toggle-${index}`;
-    label.htmlFor = checkbox.id;
-    checkbox.checked = savedFavorites.some(function (savedFavorite) {
-        return savedFavorite.id === favorite.id;
+        card.dataset.favoriteId = `${baseId}:${occurrence}`;
+        const favorite = favoriteFromCard(card);
+
+        checkbox.id = `favorite-toggle-${index}`;
+        if (label) {
+            label.htmlFor = checkbox.id;
+        }
+        checkbox.checked = savedFavorites.some(function (savedFavorite) {
+            return savedFavorite.id === favorite.id;
+        });
+        checkbox.setAttribute(
+            "aria-label",
+            `${checkbox.checked ? "Remove" : "Add"} ${favorite.name} ${checkbox.checked ? "from" : "to"} favorites`
+        );
     });
-    checkbox.setAttribute(
-        "aria-label",
-        `${checkbox.checked ? "Remove" : "Add"} ${favorite.name} ${checkbox.checked ? "from" : "to"} favorites`
-    );
-});
+}
+
+initializeFavoriteButtons();
 
 document.addEventListener("change", function (event) {
     const checkbox = event.target;
@@ -556,6 +710,11 @@ document.addEventListener("change", function (event) {
         return;
     }
 
+    const productIndex = Number(card.dataset.productIndex);
+    if (Number.isInteger(productIndex) && healthcareProducts[productIndex]) {
+        healthcareProducts[productIndex].favorite = checkbox.checked;
+    }
+    syncHealthcareProductFlags();
     checkbox.setAttribute(
         "aria-label",
         `${checkbox.checked ? "Remove" : "Add"} ${favorite.name} ${checkbox.checked ? "from" : "to"} favorites`
@@ -591,6 +750,38 @@ document.addEventListener("click", function (event) {
         return;
     }
 
+    const detailQuantityButton = event.target.closest(".product-details-quantity-button");
+    if (detailQuantityButton) {
+        const quantityValue = productDetailsModal.querySelector(".product-details-quantity-value");
+        const change = Number(detailQuantityButton.dataset.change);
+        quantityValue.textContent = Math.max(1, Number(quantityValue.textContent) + change);
+        return;
+    }
+
+    if (event.target === productDetailsModal ||
+        event.target.closest(".product-details-close")) {
+        closeProductDetails();
+        return;
+    }
+
+    const detailsAddButton = event.target.closest(".product-details-add");
+    if (detailsAddButton) {
+        if (activeProductCard) {
+            const quantity = Number(
+                productDetailsModal.querySelector(".product-details-quantity-value").textContent
+            );
+            addToCart(favoriteFromCard(activeProductCard), detailsAddButton, quantity);
+        }
+        closeProductDetails();
+        return;
+    }
+
+    const clickedProduct = event.target.closest("#product-list .product");
+    if (clickedProduct && !event.target.closest(".heart-checkbox, .heart-label")) {
+        openProductDetails(clickedProduct);
+        return;
+    }
+
     const addButton = event.target.closest(".addtocart");
     if (addButton) {
         const productCard = addButton.closest(".product");
@@ -607,7 +798,21 @@ document.addEventListener("click", function (event) {
         if (saveCart(cart)) {
             updateCartLink();
             renderCart();
+            syncHealthcareProductFlags();
         }
+    }
+});
+
+document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+        closeProductDetails();
+        return;
+    }
+
+    if ((event.key === "Enter" || event.key === " ") &&
+        event.target.matches("#product-list .product")) {
+        event.preventDefault();
+        openProductDetails(event.target);
     }
 });
 
@@ -641,7 +846,7 @@ if (searchInput && searchButton) {
         }
     });
 
-    if (document.getElementById("medications")) {
+    if (document.getElementById("product-list") || document.getElementById("medications")) {
         const savedSearch = new URLSearchParams(window.location.search).get("search") || "";
         searchInput.value = savedSearch;
         searchProducts(savedSearch);
@@ -650,3 +855,79 @@ if (searchInput && searchButton) {
 
 updateCartLink();
 renderCart();
+
+async function renderProducts() {
+    const productList = document.getElementById("product-list");
+    if (!productList) {
+        return;
+    }
+    try {
+        productList.innerHTML = "";
+        const response = await fetch("healthcare.json");
+        if (!response.ok) {
+            throw new Error("Could not load healthcare products.");
+        }
+        const products = await response.json();
+        healthcareProducts = products;
+        products.forEach(function (product, index) {
+            const card = document.createElement("div");
+            card.className = "product";
+            card.dataset.favoriteId = product.id ? String(product.id) : `${product.category}:${product.image}`;
+            card.dataset.favoriteName = product.Name;
+            card.dataset.favoriteImage = product.image;
+            card.dataset.favoritePrice = `$${product.price.toFixed(2)}`;
+            card.dataset.favoriteCategory = product.category;
+            card.dataset.productIndex = index;
+            card.dataset.searchText =
+                `${product.description || ""} ${product.dosage || ""} ` +
+                `${(product.side_effects || []).join(" ")} ${(product.precautions || []).join(" ")}`;
+            card.tabIndex = 0;
+            card.setAttribute("aria-haspopup", "dialog");
+            card.setAttribute("aria-label", `View details for ${product.Name}`);
+
+            const image = document.createElement("img");
+            image.src = product.image;
+            image.alt = product.Name;
+
+            const name = document.createElement("h6");
+            name.textContent = product.Name;
+
+            const price = document.createElement("span");
+            price.className = "price";
+            price.textContent = `$${product.price.toFixed(2)}`;
+
+            const addButton = document.createElement("button");
+            addButton.type = "button";
+            addButton.className = "addtocart";
+            addButton.textContent = "ADD TO CART";
+
+            const checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.className = "heart-checkbox";
+
+            const label = document.createElement("label");
+            label.className = "heart-label";
+            label.textContent = "\u2764";
+
+            card.appendChild(image);
+            card.appendChild(name);
+            card.appendChild(price);
+            card.appendChild(checkbox);
+            card.appendChild(label);
+            card.appendChild(addButton);
+            productList.appendChild(card);
+        });
+        initializeFavoriteButtons();
+        const productCards = productList.querySelectorAll(".product");
+        healthcareProducts.forEach(function (product, index) {
+            product.id = productCards[index].dataset.favoriteId;
+        });
+        syncHealthcareProductFlags();
+        searchProducts(searchInput ? searchInput.value.trim() : "");
+    }
+    catch (error) {
+        console.error("Could not render healthcare products.", error);
+        productList.textContent = "Could not load healthcare products.";
+    };
+}
+renderProducts();
