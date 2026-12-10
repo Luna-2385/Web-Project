@@ -5,11 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Shop | CareBridge</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
-    <script src="script.js" defer></script>
 </head>
 
 <body>
@@ -42,29 +39,29 @@
             <a href="shop.html">Shop</a>
 
             <div class="nav-item">
-                <a href="shop.html#medications">Healthcare</a>
+                <a href="shop.html">Healthcare</a>
                 <div class="dropdown">
                     <div class="dropdown-column">
                         <h3>By Category</h3>
-                        <a href="shop.html#medications">Pain Relief</a>
-                        <a href="shop.html#nutrition">Vitamins</a>
-                        <a href="shop.html#medications">Cold &amp; Flu</a>
-                        <a href="shop.html#skincare">Skincare</a>
+                        <a href="shop.html?search=pain">Pain Relief</a>
+                        <a href="shop.html?search=vitamin">Vitamins</a>
+                        <a href="shop.html?search=cold">Cold &amp; Flu</a>
+                        <a href="shop.html?search=skincare">Skincare</a>
                     </div>
 
                     <div class="dropdown-column">
                         <h3>By Need</h3>
-                        <a href="shop.html#personal_hygiene">Daily Essentials</a>
-                        <a href="shop.html#first_aid">First Aid</a>
-                        <a href="shop.html#body_care">Personal Care</a>
-                        <a href="shop.html#nutrition">Health Products</a>
+                        <a href="shop.html?search=hygiene">Daily Essentials</a>
+                        <a href="shop.html?search=first%20aid">First Aid</a>
+                        <a href="shop.html?search=body">Personal Care</a>
+                        <a href="shop.html?search=health">Health Products</a>
                     </div>
 
                     <div class="dropdown-column">
                         <h3>Explore</h3>
-                        <a href="shop.html#medications">Healthcare Products</a>
-                        <a href="shop.html#medications">Popular Products</a>
-                        <a href="shop.html#medications">New Arrivals</a>
+                        <a href="shop.html">Healthcare Products</a>
+                        <a href="shop.html?search=panadol">Popular Products</a>
+                        <a href="shop.html">New Arrivals</a>
                     </div>
                 </div>
             </div>
@@ -72,429 +69,44 @@
             <a href="index.html#about">About Us</a>
         </nav>
     </header>
+
     <main class="category container">
         <h2>Shop Healthcare Products</h2>
-        <div id="product-list">
-        </div>
+        <p id="search-message" class="search-message" role="status" hidden></p>
+        <div id="product-list"></div>
     </main>
+
     <div id="product-details-modal" class="product-details-modal" hidden>
-        <section class="product-details-panel" role="dialog" aria-modal="true" aria-labelledby="product-details-title" tabindex="-1">
+        <section class="product-details-panel" role="dialog" aria-modal="true"
+            aria-labelledby="product-details-title" tabindex="-1">
             <button type="button" class="product-details-close" aria-label="Close product details">&times;</button>
             <div class="product-details-content"></div>
             <div class="product-details-purchase">
                 <div class="product-details-quantity" aria-label="Quantity">
-                    <button type="button" class="product-details-quantity-button" data-change="-1" aria-label="Decrease quantity">-</button>
+                    <button type="button" class="product-details-quantity-button" data-change="-1"
+                        aria-label="Decrease quantity">-</button>
                     <span class="product-details-quantity-value" aria-live="polite">1</span>
-                    <button type="button" class="product-details-quantity-button" data-change="1" aria-label="Increase quantity">+</button>
+                    <button type="button" class="product-details-quantity-button" data-change="1"
+                        aria-label="Increase quantity">+</button>
                 </div>
                 <button type="button" class="addtocart product-details-add">ADD TO CART</button>
             </div>
         </section>
     </div>
-        <!-- <p id="search-message" class="search-message" role="status" hidden></p>
-    <div id="medications" class="category container">
-        <h2>healthcare</h2>
 
-        <div class="product">
-                    <img src="images/panadol.jpeg" alt="panadol">
-                    <h6>Panadol</h6>
-                    <span id="price">$10.00</span>
-                    <button class="addtocart">ADD TO CART</button>
-                    <input type="checkbox" id="heart-check" class="heart-checkbox">
-                    <label for="heart-check" class="heart-label">&#10084;</label>
-                </div>
-                 <div class="product">
-                    <img src="images/histamed.jpeg" alt="histamed">
-                     <h6>Histamed</h6>
-                    <span id="price">$10.00</span>
-                    <button class="addtocart">ADD TO CART</button>
-                    <input type="checkbox" id="heart-check" class="heart-checkbox">
-                    <label for="heart-check" class="heart-label">&#10084;</label>
-                </div> <div class="product">
-                    <img src="images/magnesium.jpeg" alt="magnesium B6">
-                    <h6>Magnesium B6</h6>
-                    <span id="price">$10.00</span>
-                    <button class="addtocart">ADD TO CART</button>
-                    <input type="checkbox" id="heart-check" class="heart-checkbox">
-                    <label for="heart-check" class="heart-label">&#10084;</label>
-                </div> <div class="product">
-                    <img src="images/novadom.jpeg" alt="novadom">
-                    <h6>Novadom</h6>
-                    <span id="price">$10.00</span>
-                    <button class="addtocart">ADD TO CART</button>
-                    <input type="checkbox" id="heart-check" class="heart-checkbox">
-                    <label for="heart-check" class="heart-label">&#10084;</label>
-                </div> <div class="product">
-                    <img src="images/muscerol.jpeg" alt="muscerol">
-                    <h6>Muscerol</h6>
-                    <span id="price">$10.00</span>
-                    <button class="addtocart">ADD TO CART</button>
-                    <input type="checkbox" id="heart-check" class="heart-checkbox">
-                    <label for="heart-check" class="heart-label">&#10084;</label>
-                </div>
-    </div>
-    <div id="hair_care" class="category container">
-        <h2>hair care</h2>
-        <div class="product">
-                    <img src="images/cosmaline.jpg" alt="cosmaline">
-                    <h6>cosmaline</h6>
-                    <span id="price">$10.00</span>
-                    <button class="addtocart">ADD TO CART</button>
-                    <input type="checkbox" id="heart-check" class="heart-checkbox">
-                    <label for="heart-check" class="heart-label">&#10084;</label>
-                </div><div class="product">
-                    <img src="images/la roche posay.jpg" alt="la roche posay">
-                    <h6>la roche posay</h6>
-                    <span id="price">$10.00</span>
-                    <button class="addtocart">ADD TO CART</button>
-                    <input type="checkbox" id="heart-check" class="heart-checkbox">
-                    <label for="heart-check" class="heart-label">&#10084;</label>
-                </div><div class="product">
-                    <img src="images/johnson.jpg" alt="johnson">
-                    <h6>johnson</h6>
-                    <span id="price">$10.00</span>
-                    <button class="addtocart">ADD TO CART</button>
-                    <input type="checkbox" id="heart-check" class="heart-checkbox">
-                    <label for="heart-check" class="heart-label">&#10084;</label>
-                </div><div class="product">
-                    <img src="images/lifeboy shampoo.jpg" alt="lifeboy ">
-                    <h6>lifeboy </h6>
-                    <span id="price">$10.00</span>
-                    <button class="addtocart">ADD TO CART</button>
-                    <input type="checkbox" id="heart-check" class="heart-checkbox">
-                    <label for="heart-check" class="heart-label">&#10084;</label>
-                </div><div class="product">
-                    <img src="images/loreal.jpg" alt="loreal">
-                    <h6>loreal</h6>
-                    <span id="price">$10.00</span>
-                    <button class="addtocart">ADD TO CART</button>
-                    <input type="checkbox" id="heart-check" class="heart-checkbox">
-                    <label for="heart-check" class="heart-label">&#10084;</label>
-                </div>
-    </div>
-    <div id="skincare" class="category container">
-        <h2>skincare</h2>
-        <div class="product">
-                    <img src="images/avene.jpg" alt="avene">
-                    <h6>Avene Cicalfate</h6>
-                    <span id="price">$10.00</span>
-                    <button class="addtocart">ADD TO CART</button>
-                    <input type="checkbox" id="heart-check" class="heart-checkbox">
-                    <label for="heart-check" class="heart-label">&#10084;</label>
-                </div><div class="product">
-                    <img src="images/neutrogena.jpg" alt="neutrogena">
-                    <h6>neutrogena</h6>
-                    <span id="price">$10.00</span>
-                    <button class="addtocart">ADD TO CART</button>
-                    <input type="checkbox" id="heart-check" class="heart-checkbox">
-                    <label for="heart-check" class="heart-label">&#10084;</label>
-                </div><div class="product">
-                    <img src="images/the ordinary.jpg" alt="the ordinary">
-                    <h6>the ordinary</h6>
-                    <span id="price">$10.00</span>
-                    <button class="addtocart">ADD TO CART</button>
-                    <input type="checkbox" id="heart-check" class="heart-checkbox">
-                    <label for="heart-check" class="heart-label">&#10084;</label>
-                </div><div class="product">
-                    <img src="images/garnier.jpg" alt="garnier">
-                    <h6>garnier</h6>
-                    <span id="price">$10.00</span>
-                    <button class="addtocart">ADD TO CART</button>
-                    <input type="checkbox" id="heart-check" class="heart-checkbox">
-                    <label for="heart-check" class="heart-label">&#10084;</label>
-                </div><div class="product">
-                    <img src="images/bioderma.jpg" alt="bioderma">
-                    <h6>bioderma</h6>
-                    <span id="price">$10.00</span>
-                    <button class="addtocart">ADD TO CART</button>
-                    <input type="checkbox" id="heart-check" class="heart-checkbox">
-                    <label for="heart-check" class="heart-label">&#10084;</label>
-                </div>
-    </div>
-    <div id="body_care" class="category container">
-        <h2>body care</h2> -->
-        <!-- <div class="product">
-                    <img src="images/asain girl.jpg" alt="">
-                                        <h6>Panadol</h6>
-                                        <span id="price">$10.00</span>
-                                        <button class="addtocart">ADD TO CART</button>
-                                        <input type="checkbox" id="heart-check" class="heart-checkbox">
-                                        <label for="heart-check" class="heart-label">&#10084;</label>
-                                    </div><div class="product">
-                                        <img src="images/asain girl.jpg" alt="">
-                                        <h6>Panadol</h6>
-                                        <span id="price">$10.00</span>
-                                        <button class="addtocart">ADD TO CART</button>
-                                        <input type="checkbox" id="heart-check" class="heart-checkbox">
-                                        <label for="heart-check" class="heart-label">&#10084;</label>
-                                    </div><div class="product">
-                                        <img src="images/asain girl.jpg" alt="">
-                                        <h6>Panadol</h6>
-                                        <span id="price">$10.00</span>
-                                        <button class="addtocart">ADD TO CART</button>
-                                        <input type="checkbox" id="heart-check" class="heart-checkbox">
-                                        <label for="heart-check" class="heart-label">&#10084;</label>
-                                    </div><div class="product">
-                                        <img src="images/asain girl.jpg" alt="">
-                                        <h6>Panadol</h6>
-                                        <span id="price">$10.00</span>
-                                        <button class="addtocart">ADD TO CART</button>
-                                        <input type="checkbox" id="heart-check" class="heart-checkbox">
-                                        <label for="heart-check" class="heart-label">&#10084;</label>
-                                    </div><div class="product">
-                                        <img src="images/asain girl.jpg" alt="">
-                                        <h6>Panadol</h6>
-                                        <span id="price">$10.00</span>
-                                        <button class="addtocart">ADD TO CART</button>
-                                        <input type="checkbox" id="heart-check" class="heart-checkbox">
-                                        <label for="heart-check" class="heart-label">&#10084;</label>
-                                    </div>
-    </div>
-    <div id="makeup" class="category container">
-        <h2>makeup</h2>
-        <div class="product">
-                    <img src="images/asain girl.jpg" alt="">
-                    <h6>Panadol</h6>
-                    <span id="price">$10.00</span>
-                    <button class="addtocart">ADD TO CART</button>
-                    <input type="checkbox" id="heart-check" class="heart-checkbox">
-                    <label for="heart-check" class="heart-label">&#10084;</label>
-                </div><div class="product">
-                    <img src="images/asain girl.jpg" alt="">
-                    <h6>Panadol</h6>
-                    <span id="price">$10.00</span>
-                    <button class="addtocart">ADD TO CART</button>
-                    <input type="checkbox" id="heart-check" class="heart-checkbox">
-                    <label for="heart-check" class="heart-label">&#10084;</label>
-                </div><div class="product">
-                    <img src="images/asain girl.jpg" alt="">
-                    <h6>Panadol</h6>
-                    <span id="price">$10.00</span>
-                    <button class="addtocart">ADD TO CART</button>
-                    <input type="checkbox" id="heart-check" class="heart-checkbox">
-                    <label for="heart-check" class="heart-label">&#10084;</label>
-                </div><div class="product">
-                    <img src="images/asain girl.jpg" alt="">
-                    <h6>Panadol</h6>
-                    <span id="price">$10.00</span>
-                    <button class="addtocart">ADD TO CART</button>
-                    <input type="checkbox" id="heart-check" class="heart-checkbox">
-                    <label for="heart-check" class="heart-label">&#10084;</label>
-                </div><div class="product">
-                    <img src="images/asain girl.jpg" alt="">
-                    <h6>Panadol</h6>
-                    <span id="price">$10.00</span>
-                    <button class="addtocart">ADD TO CART</button>
-                    <input type="checkbox" id="heart-check" class="heart-checkbox">
-                    <label for="heart-check" class="heart-label">&#10084;</label>
-                </div>
-    </div>
-    <div id="oral_care" class="category container">
-        <h2>oral care</h2>
-        <div class="product">
-                    <img src="images/asain girl.jpg" alt="">
-                    <h6>Panadol</h6>
-                    <span id="price">$10.00</span>
-                    <button class="addtocart">ADD TO CART</button>
-                    <input type="checkbox" id="heart-check" class="heart-checkbox">
-                    <label for="heart-check" class="heart-label">&#10084;</label>
-                </div> <div class="product">
-                    <img src="images/asain girl.jpg" alt="">
-                    <h6>Panadol</h6>
-                    <span id="price">$10.00</span>
-                    <button class="addtocart">ADD TO CART</button>
-                    <input type="checkbox" id="heart-check" class="heart-checkbox">
-                    <label for="heart-check" class="heart-label">&#10084;</label>
-                </div> <div class="product">
-                    <img src="images/asain girl.jpg" alt="">
-                    <h6>Panadol</h6>
-                    <span id="price">$10.00</span>
-                    <button class="addtocart">ADD TO CART</button>
-                    <input type="checkbox" id="heart-check" class="heart-checkbox">
-                    <label for="heart-check" class="heart-label">&#10084;</label>
-                </div> <div class="product">
-                    <img src="images/asain girl.jpg" alt="">
-                    <h6>Panadol</h6>
-                    <span id="price">$10.00</span>
-                    <button class="addtocart">ADD TO CART</button>
-                    <input type="checkbox" id="heart-check" class="heart-checkbox">
-                    <label for="heart-check" class="heart-label">&#10084;</label>
-                </div> <div class="product">
-                    <img src="images/asain girl.jpg" alt="">
-                    <h6>Panadol</h6>
-                    <span id="price">$10.00</span>
-                    <button class="addtocart">ADD TO CART</button>
-                    <input type="checkbox" id="heart-check" class="heart-checkbox">
-                    <label for="heart-check" class="heart-label">&#10084;</label>
-                </div>
-    </div>
-    <div id="personal_hygiene" class="category container">
-        <h2>personal hygiene</h2>
-        <div class="product">
-                    <img src="images/asain girl.jpg" alt="">
-                    <h6>Panadol</h6>
-                    <span id="price">$10.00</span>
-                    <button class="addtocart">ADD TO CART</button>
-                    <input type="checkbox" id="heart-check" class="heart-checkbox">
-                    <label for="heart-check" class="heart-label">&#10084;</label>
-                </div> <div class="product">
-                    <img src="images/asain girl.jpg" alt="">
-                    <h6>Panadol</h6>
-                    <span id="price">$10.00</span>
-                    <button class="addtocart">ADD TO CART</button>
-                    <input type="checkbox" id="heart-check" class="heart-checkbox">
-                    <label for="heart-check" class="heart-label">&#10084;</label>
-                </div> <div class="product">
-                    <img src="images/asain girl.jpg" alt="">
-                    <h6>Panadol</h6>
-                    <span id="price">$10.00</span>
-                    <button class="addtocart">ADD TO CART</button>
-                    <input type="checkbox" id="heart-check" class="heart-checkbox">
-                    <label for="heart-check" class="heart-label">&#10084;</label>
-                </div> <div class="product">
-                    <img src="images/asain girl.jpg" alt="">
-                    <h6>Panadol</h6>
-                    <span id="price">$10.00</span>
-                    <button class="addtocart">ADD TO CART</button>
-                    <input type="checkbox" id="heart-check" class="heart-checkbox">
-                    <label for="heart-check" class="heart-label">&#10084;</label>
-                </div> <div class="product">
-                    <img src="images/asain girl.jpg" alt="">
-                    <h6>Panadol</h6>
-                    <span id="price">$10.00</span>
-                    <button class="addtocart">ADD TO CART</button>
-                    <input type="checkbox" id="heart-check" class="heart-checkbox">
-                    <label for="heart-check" class="heart-label">&#10084;</label>
-                </div>
-    </div>
-    <div id="first_aid" class="category container">
-        <h2>first aid and medical supplies</h2>
-        <div class="product">
-                    <img src="images/asain girl.jpg" alt="">
-                    <h6>Panadol</h6>
-                    <span id="price">$10.00</span>
-                    <button class="addtocart">ADD TO CART</button>
-                    <input type="checkbox" id="heart-check" class="heart-checkbox">
-                    <label for="heart-check" class="heart-label">&#10084;</label>
-                </div> <div class="product">
-                    <img src="images/asain girl.jpg" alt="">
-                    <h6>Panadol</h6>
-                    <span id="price">$10.00</span>
-                    <button class="addtocart">ADD TO CART</button>
-                    <input type="checkbox" id="heart-check" class="heart-checkbox">
-                    <label for="heart-check" class="heart-label">&#10084;</label>
-                </div> <div class="product">
-                    <img src="images/asain girl.jpg" alt="">
-                    <h6>Panadol</h6>
-                    <span id="price">$10.00</span>
-                    <button class="addtocart">ADD TO CART</button>
-                    <input type="checkbox" id="heart-check" class="heart-checkbox">
-                    <label for="heart-check" class="heart-label">&#10084;</label>
-                </div> <div class="product">
-                    <img src="images/asain girl.jpg" alt="">
-                    <h6>Panadol</h6>
-                    <span id="price">$10.00</span>
-                    <button class="addtocart">ADD TO CART</button>
-                    <input type="checkbox" id="heart-check" class="heart-checkbox">
-                    <label for="heart-check" class="heart-label">&#10084;</label>
-                </div> <div class="product">
-                    <img src="images/asain girl.jpg" alt="">
-                    <h6>Panadol</h6>
-                    <span id="price">$10.00</span>
-                    <button class="addtocart">ADD TO CART</button>
-                    <input type="checkbox" id="heart-check" class="heart-checkbox">
-                    <label for="heart-check" class="heart-label">&#10084;</label>
-                </div>
-    </div>
-    <div id="baby_care" class="category container">
-        <h2>baby care</h2>
-        <div class="product">
-                    <img src="images/asain girl.jpg" alt="">
-                    <h6>Panadol</h6>
-                    <span id="price">$10.00</span>
-                    <button class="addtocart">ADD TO CART</button>
-                    <input type="checkbox" id="heart-check" class="heart-checkbox">
-                    <label for="heart-check" class="heart-label">&#10084;</label>
-                </div><div class="product">
-                    <img src="images/asain girl.jpg" alt="">
-                    <h6>Panadol</h6>
-                    <span id="price">$10.00</span>
-                    <button class="addtocart">ADD TO CART</button>
-                    <input type="checkbox" id="heart-check" class="heart-checkbox">
-                    <label for="heart-check" class="heart-label">&#10084;</label>
-                </div><div class="product">
-                    <img src="images/asain girl.jpg" alt="">
-                    <h6>Panadol</h6>
-                    <span id="price">$10.00</span>
-                    <button class="addtocart">ADD TO CART</button>
-                    <input type="checkbox" id="heart-check" class="heart-checkbox">
-                    <label for="heart-check" class="heart-label">&#10084;</label>
-                </div><div class="product">
-                    <img src="images/asain girl.jpg" alt="">
-                    <h6>Panadol</h6>
-                    <span id="price">$10.00</span>
-                    <button class="addtocart">ADD TO CART</button>
-                    <input type="checkbox" id="heart-check" class="heart-checkbox">
-                    <label for="heart-check" class="heart-label">&#10084;</label>
-                </div><div class="product">
-                    <img src="images/asain girl.jpg" alt="">
-                    <h6>Panadol</h6>
-                    <span id="price">$10.00</span>
-                    <button class="addtocart">ADD TO CART</button>
-                    <input type="checkbox" id="heart-check" class="heart-checkbox">
-                    <label for="heart-check" class="heart-label">&#10084;</label>
-                </div>
-    </div>
-    <div id="nutrition" class="category container">
-        <h2>nutrition and wellness</h2>
-        <div class="product">
-                    <img src="images/asain girl.jpg" alt="">
-                    <h6>Panadol</h6>
-                    <span id="price">$10.00</span>
-                    <button class="addtocart">ADD TO CART</button>
-                    <input type="checkbox" id="heart-check" class="heart-checkbox">
-                    <label for="heart-check" class="heart-label">&#10084;</label>
-                </div><div class="product">
-                    <img src="images/asain girl.jpg" alt="">
-                    <h6>Panadol</h6>
-                    <span id="price">$10.00</span>
-                    <button class="addtocart">ADD TO CART</button>
-                    <input type="checkbox" id="heart-check" class="heart-checkbox">
-                    <label for="heart-check" class="heart-label">&#10084;</label>
-                </div><div class="product">
-                    <img src="images/asain girl.jpg" alt="">
-                    <h6>Panadol</h6>
-                    <span id="price">$10.00</span>
-                    <button class="addtocart">ADD TO CART</button>
-                    <input type="checkbox" id="heart-check" class="heart-checkbox">
-                    <label for="heart-check" class="heart-label">&#10084;</label>
-                </div><div class="product">
-                    <img src="images/asain girl.jpg" alt="">
-                    <h6>Panadol</h6>
-                    <span id="price">$10.00</span>
-                    <button class="addtocart">ADD TO CART</button>
-                    <input type="checkbox" id="heart-check" class="heart-checkbox">
-                    <label for="heart-check" class="heart-label">&#10084;</label>
-                </div><div class="product">
-                    <img src="images/asain girl.jpg" alt="">
-                    <h6>Panadol</h6>
-                    <span id="price">$10.00</span>
-                    <button class="addtocart">ADD TO CART</button>
-                    <input type="checkbox" id="heart-check" class="heart-checkbox">
-                    <label for="heart-check" class="heart-label">&#10084;</label>
-                </div> -->
-    </div>
     <footer id="about">
         <div class="footer-content">
             <h3>CareBridge</h3>
             <p>Your connection to everyday care.</p>
         </div>
-
         <div class="footer-links">
             <a href="index.html#about">About Us</a>
         </div>
         <p>&copy; 2026 CareBridge. All rights reserved.</p>
     </footer>
+    <script src="https://code.jquery.com/jquery-4.1.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
 </body>
 
 </html>
