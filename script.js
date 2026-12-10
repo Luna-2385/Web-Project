@@ -474,9 +474,10 @@ async function loadProducts() {
                 '<img src="' + product.image + '" alt="' + product.Name + '">' +
                 '<h6>' + product.Name + '</h6>' +
                 '<span class="price">' + formatPrice(product.price) + '</span>' +
-                '<input type="checkbox" class="heart-checkbox"' +
+                '<input type="checkbox" id="favorite-toggle-product-' + i +
+                '" class="heart-checkbox"' +
                 ' aria-label="Add ' + product.Name + ' to favorites">' +
-                '<label class="heart-label"></label>' +
+                '<label for="favorite-toggle-product-' + i + '" class="heart-label"></label>' +
                 '<button type="button" class="addtocart">ADD TO CART</button>' +
                 '</div>';
 
