@@ -41,13 +41,12 @@
         <nav>
 
             <a href="index.html">Home</a>
-            <a href="shop.html">Shop</a>
-
+            
             <div class="nav-item">
                 <a href="shop.html">Healthcare</a>
-
+                
                 <div class="dropdown">
-
+                    
                     <div class="dropdown-column">
                         <h3>By Category</h3>
                         <a href="shop.html?search=pain">Pain Relief</a>
@@ -63,22 +62,52 @@
                         <a href="shop.html?search=body">Personal Care</a>
                         <a href="shop.html?search=health">Health Products</a>
                     </div>
-
+                    
                     <div class="dropdown-column">
                         <h3>Explore</h3>
                         <a href="shop.html">Healthcare Products</a>
                         <a href="shop.html?search=panadol">Popular Products</a>
                         <a href="shop.html">New Arrivals</a>
                     </div>
-
+                    
                 </div>
             </div>
-
+            
+            <a href="shop.html">Shop</a>
             <a href="index.html#about">About Us</a>
+            <button type="button" class="contact-open-button" id="contact-open">Contact Us</button>
 
         </nav>
 
     </header>
+
+    <dialog class="contact-dialog" id="contact-dialog" aria-labelledby="contact-title">
+        <div class="contact-dialog-header">
+            <h2 id="contact-title">Contact Us</h2>
+            <button type="button" class="contact-close-button" aria-label="Close contact form">&times;</button>
+        </div>
+        <form class="contact-form" id="contact-form">
+            <label for="contact-name">Name</label>
+            <input id="contact-name" name="name" type="text" autocomplete="name" required>
+
+            <label for="contact-email">Email</label>
+            <input id="contact-email" name="email" type="email" autocomplete="email" required>
+
+            <label for="contact-subject">Subject</label>
+            <input id="contact-subject" name="subject" type="text" required>
+
+            <label for="contact-phone">Phone number</label>
+            <input id="contact-phone" name="phone" type="tel" autocomplete="tel" required>
+
+            <label for="contact-message">Your message</label>
+            <textarea id="contact-message" name="message" rows="4" required></textarea>
+
+            <button type="submit" class="contact-send-button">Send</button>
+        </form>
+        <p class="contact-success" id="contact-success" role="status" hidden>
+            Thank you for contacting us. Your message has been submitted successfully.
+        </p>
+    </dialog>
 
 
     <div id="home" class="container-fluid">

@@ -42,8 +42,15 @@
     <main class="login-page">
         <section class="login-card" aria-labelledby="login-title">
             <h1 id="login-title">Welcome back</h1>
-            <p>Sign in to continue shopping with CareBridge.</p>
+            <p>Choose your account type and sign in to continue.</p>
             <form class="login-form">
+                <div class="login-field">
+                    <label for="login-role">Account type</label>
+                    <select id="login-role" name="role" required>
+                        <option value="customer">Customer</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
                 <div class="login-field">
                     <label for="login-email">Email address</label>
                     <input id="login-email" name="email" type="email" autocomplete="email" required>
@@ -52,6 +59,12 @@
                     <label for="login-password">Password</label>
                     <input id="login-password" name="password" type="password" autocomplete="current-password"
                         minlength="6" required>
+                </div>
+                <div class="login-field" id="admin-password-field" hidden>
+                    <label for="login-admin-password">Admin password</label>
+                    <input id="login-admin-password" name="admin-password" type="password"
+                        autocomplete="off" aria-describedby="admin-password-note">
+                    <small id="admin-password-note">Academic demo password: <code>CareBridgeAdmin!</code></small>
                 </div>
                 <button type="submit">Login</button>
                 <p class="login-message" role="status" aria-live="polite"></p>

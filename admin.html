@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareBridge Admin Dashboard</title>
+    <style>
+        :root {
+            --navy: #123B5A;
+            --teal: #148F91;
+            --pale: #F4FAF8;
+            --border: #D7EFEB;
+            --muted: #637B84;
+            --white: #FFFFFF;
+            font-family: Arial, sans-serif;
+            color: var(--navy);
+            background: #F8FBFA;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 18px max(5%, calc((100% - 1180px) / 2));
+            background: var(--navy);
+            color: var(--white);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.35rem;
+        }
+
+        button {
+            padding: 9px 14px;
+            border: 0;
+            border-radius: 8px;
+            background: var(--teal);
+            color: var(--white);
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        button:hover {
+            filter: brightness(0.92);
+        }
+
+        button.secondary {
+            border: 1px solid var(--border);
+            background: var(--white);
+            color: var(--navy);
+        }
+
+        button.danger {
+            background: #A83245;
+        }
+
+        main {
+            width: min(1180px, 92%);
+            margin: 28px auto;
+        }
+
+        .demo-warning,
+        .dashboard-section {
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: var(--white);
+            box-shadow: 0 6px 20px rgba(18, 59, 90, 0.06);
+        }
+
+        .demo-warning {
+            margin-bottom: 20px;
+            padding: 14px 18px;
+            background: #FFF8E8;
+            color: #704F10;
+        }
+
+        .dashboard-section {
+            margin: 18px 0;
+            padding: 22px;
+        }
+
+        .dashboard-section h2 {
+            margin: 0 0 14px;
+            font-size: 1.35rem;
+        }
+
+        .section-description,
+        .status {
+            color: var(--muted);
+        }
+
+        .status {
+            min-height: 24px;
+            margin: 10px 0 0;
+        }
+
+        .product-form,
+        .form-grid {
+            display: grid;
+            gap: 12px;
+        }
+
+        .form-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .form-field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .form-field.wide {
+            grid-column: 1 / -1;
+        }
+
+        .form-field label {
+            font-weight: 700;
+        }
+
+        .form-field input,
+        .form-field textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--white);
+            color: var(--navy);
+            font: inherit;
+        }
+
+        .form-actions,
+        .item-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .product-list,
+        .review-list,
+        .message-list {
+            display: grid;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .dashboard-list:not(.expanded) > .dashboard-list-item:nth-child(n + 6) {
+            display: none;
+        }
+
+        .view-all-button {
+            margin-top: 12px;
+        }
+
+        .product-card,
+        .review-card,
+        .message-card {
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--pale);
+        }
+
+        .product-card {
+            display: grid;
+            grid-template-columns: 76px minmax(0, 1fr) auto;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .product-card img {
+            width: 76px;
+            height: 76px;
+            border-radius: 8px;
+            background: var(--white);
+            object-fit: contain;
+        }
+
+        .product-card h3,
+        .review-card h3,
+        .message-card h3 {
+            margin: 0;
+            font-size: 1rem;
+        }
+
+        .product-card p,
+        .review-card p,
+        .message-card p {
+            margin: 5px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .item-actions {
+            justify-content: flex-end;
+        }
+
+        .empty-state {
+            padding: 16px;
+            border: 1px dashed #BFD8D2;
+            border-radius: 10px;
+            color: var(--muted);
+        }
+
+        @media (max-width: 700px) {
+            header {
+                padding: 16px 4%;
+            }
+
+            main {
+                width: 94%;
+                margin: 18px auto;
+            }
+
+            .dashboard-section {
+                padding: 16px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-field.wide {
+                grid-column: auto;
+            }
+
+            .product-card {
+                grid-template-columns: 56px minmax(0, 1fr);
+                align-items: start;
+                gap: 10px;
+            }
+
+            .product-card img {
+                width: 56px;
+                height: 56px;
+            }
+
+            .product-card .item-actions {
+                grid-column: 1 / -1;
+                justify-content: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>CareBridge Admin Dashboard</h1>
+        <button type="button" class="secondary" id="logout-button">Log out</button>
+    </header>
+
+    <main>
+        <p class="demo-warning">
+            Academic demo only: this dashboard and its localStorage role check are not secure authentication.
+            Product, review, and message changes are saved in this browser.
+        </p>
+
+        <section class="dashboard-section" aria-labelledby="products-heading">
+            <h2 id="products-heading">Product management</h2>
+            <p class="section-description">
+                Add products or edit and remove existing ones. The storefront reads this same saved catalog.
+            </p>
+            <form id="product-form" class="product-form">
+                <div class="form-grid">
+                    <div class="form-field">
+                        <label for="product-name">Product name</label>
+                        <input id="product-name" name="name" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="product-category">Category</label>
+                        <input id="product-category" name="category" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="product-price">Price</label>
+                        <input id="product-price" name="price" type="number" min="0.01" step="0.01" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="product-image">Image path or URL</label>
+                        <input id="product-image" name="image" required>
+                    </div>
+                    <div class="form-field wide">
+                        <label for="product-description">Description</label>
+                        <textarea id="product-description" name="description" rows="2" required></textarea>
+                    </div>
+                    <div class="form-field wide">
+                        <label for="product-dosage">Dosage or usage instructions</label>
+                        <textarea id="product-dosage" name="dosage" rows="2" required></textarea>
+                    </div>
+                    <div class="form-field">
+                        <label for="product-side-effects">Side effects (one per line)</label>
+                        <textarea id="product-side-effects" name="side-effects" rows="3"></textarea>
+                    </div>
+                    <div class="form-field">
+                        <label for="product-precautions">Precautions (one per line)</label>
+                        <textarea id="product-precautions" name="precautions" rows="3"></textarea>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button id="product-submit" type="submit">Add product</button>
+                    <button id="product-cancel" class="secondary" type="button" hidden>Cancel edit</button>
+                </div>
+            </form>
+            <p id="products-status" class="status" role="status"></p>
+            <div id="admin-product-list" class="product-list dashboard-list"></div>
+            <button type="button" class="view-all-button" data-target="admin-product-list"
+                data-label="products" aria-expanded="false" hidden>View all products</button>
+        </section>
+
+        <section class="dashboard-section" aria-labelledby="reviews-heading">
+            <h2 id="reviews-heading">Customer reviews</h2>
+            <p class="section-description">Review existing customer ratings and remove inappropriate entries.</p>
+            <p id="reviews-status" class="status" role="status"></p>
+            <div id="admin-review-list" class="review-list dashboard-list"></div>
+            <button type="button" class="view-all-button" data-target="admin-review-list"
+                data-label="reviews" aria-expanded="false" hidden>View all reviews</button>
+        </section>
+
+        <section class="dashboard-section" aria-labelledby="messages-heading">
+            <h2 id="messages-heading">Contact messages</h2>
+            <p class="section-description">Messages sent through the Contact Us form are saved here.</p>
+            <p id="messages-status" class="status" role="status"></p>
+            <div id="admin-message-list" class="message-list dashboard-list"></div>
+            <button type="button" class="view-all-button" data-target="admin-message-list"
+                data-label="messages" aria-expanded="false" hidden>View all messages</button>
+        </section>
+    </main>
+
+    <script>
+        (function () {
+            var productsKey = "carebridge-products";
+            var reviewsKey = "carebridge-reviews";
+            var messagesKey = "carebridge-contact-messages";
+            var products = [];
+            var editingProductId = "";
+            var productForm = document.getElementById("product-form");
+            var productList = document.getElementById("admin-product-list");
+
+            function setProductFormEnabled(enabled) {
+                var controls = productForm.querySelectorAll("input, textarea, button");
+                for (var i = 0; i < controls.length; i++) {
+                    controls[i].disabled = !enabled;
+                }
+            }
+
+            // This check is only a navigation convenience; localStorage can be changed by any visitor.
+            try {
+                if (localStorage.getItem("carebridge-role") !== "admin") {
+                    window.location.replace("login.html");
+                    return;
+                }
+            } catch (error) {
+                window.location.replace("login.html");
+                return;
+            }
+
+            // Product edits use the same carebridge-products catalog that script.js reads for the shop.
+            async function loadProducts() {
+                var savedCatalog = localStorage.getItem(productsKey);
+                if (savedCatalog !== null) {
+                    products = JSON.parse(savedCatalog);
+                    if (!Array.isArray(products)) {
+                        throw new Error("The saved product catalog is not a list.");
+                    }
+                } else {
+                    var response = await fetch("healthcare.json");
+                    if (!response.ok) {
+                        throw new Error("Could not load healthcare.json.");
+                    }
+                    products = await response.json();
+                    if (!Array.isArray(products)) {
+                        throw new Error("The product file is not a list.");
+                    }
+                }
+
+                for (var i = 0; i < products.length; i++) {
+                    if (!products[i].id) {
+                        products[i].id =
+                            products[i].category + ":" + products[i].image + ":" + i;
+                    }
+                }
+                setProductFormEnabled(true);
+                document.getElementById("products-status").textContent = "";
+                renderProducts();
+            }
+
+            function saveProductCatalog(nextProducts) {
+                try {
+                    localStorage.setItem(productsKey, JSON.stringify(nextProducts));
+                    products = nextProducts;
+                    return true;
+                } catch (error) {
+                    document.getElementById("products-status").textContent =
+                        "Could not save product changes in this browser.";
+                    return false;
+                }
+            }
+
+            function makeButton(text, action, id, extraClass) {
+                var button = document.createElement("button");
+                button.type = "button";
+                button.textContent = text;
+                button.dataset.action = action;
+                button.dataset.id = id;
+                if (extraClass) {
+                    button.className = extraClass;
+                }
+                return button;
+            }
+
+            function emptyMessage(text) {
+                var message = document.createElement("p");
+                message.className = "empty-state";
+                message.textContent = text;
+                return message;
+            }
+
+            function updateViewAllButton(container) {
+                var button = document.querySelector(
+                    '.view-all-button[data-target="' + container.id + '"]'
+                );
+                var itemCount = container.querySelectorAll(".dashboard-list-item").length;
+                var expanded = container.classList.contains("expanded");
+
+                button.hidden = itemCount <= 5;
+                button.setAttribute("aria-expanded", String(expanded));
+                button.textContent = expanded ?
+                    "Show fewer " + button.dataset.label :
+                    "View all " + button.dataset.label + " (" + itemCount + ")";
+            }
+
+            function renderProducts() {
+                productList.textContent = "";
+                productList.classList.remove("expanded");
+                if (products.length === 0) {
+                    productList.appendChild(emptyMessage("No products in the catalog."));
+                    updateViewAllButton(productList);
+                    return;
+                }
+
+                for (var i = 0; i < products.length; i++) {
+                    var product = products[i];
+                    var card = document.createElement("article");
+                    var image = document.createElement("img");
+                    var details = document.createElement("div");
+                    var title = document.createElement("h3");
+                    var description = document.createElement("p");
+                    var actions = document.createElement("div");
+
+                    card.className = "product-card dashboard-list-item";
+                    image.src = product.image || "";
+                    image.alt = "";
+                    title.textContent = product.Name || "Unnamed product";
+                    description.textContent =
+                        (product.category || "Uncategorized") + " · $" +
+                        Number(product.price || 0).toFixed(2);
+                    details.append(title, description);
+                    actions.className = "item-actions";
+                    actions.append(
+                        makeButton("Edit", "edit-product", product.id, "secondary"),
+                        makeButton("Delete", "delete-product", product.id, "danger")
+                    );
+                    card.append(image, details, actions);
+                    productList.appendChild(card);
+                }
+                updateViewAllButton(productList);
+            }
+
+            function linesToArray(text) {
+                return text.split(/\r?\n/).map(function (line) {
+                    return line.trim();
+                }).filter(function (line) {
+                    return line !== "";
+                });
+            }
+
+            function resetProductForm() {
+                productForm.reset();
+                editingProductId = "";
+                document.getElementById("product-submit").textContent = "Add product";
+                document.getElementById("product-cancel").hidden = true;
+            }
+
+            function editProduct(product) {
+                editingProductId = product.id;
+                document.getElementById("product-name").value = product.Name || "";
+                document.getElementById("product-category").value = product.category || "";
+                document.getElementById("product-price").value = product.price || "";
+                document.getElementById("product-image").value = product.image || "";
+                document.getElementById("product-description").value = product.description || "";
+                document.getElementById("product-dosage").value = product.dosage || "";
+                document.getElementById("product-side-effects").value =
+                    (product.side_effects || []).join("\n");
+                document.getElementById("product-precautions").value =
+                    (product.precautions || []).join("\n");
+                document.getElementById("product-submit").textContent = "Save changes";
+                document.getElementById("product-cancel").hidden = false;
+                document.getElementById("product-name").focus();
+            }
+
+            productForm.addEventListener("submit", function (event) {
+                event.preventDefault();
+                if (!productForm.checkValidity()) {
+                    productForm.reportValidity();
+                    return;
+                }
+
+                var price = Number(document.getElementById("product-price").value);
+                if (isNaN(price) || price <= 0) {
+                    document.getElementById("products-status").textContent =
+                        "Enter a price greater than zero.";
+                    return;
+                }
+
+                var productFields = {
+                    Name: document.getElementById("product-name").value.trim(),
+                    category: document.getElementById("product-category").value.trim(),
+                    price: price,
+                    image: document.getElementById("product-image").value.trim(),
+                    description: document.getElementById("product-description").value.trim(),
+                    dosage: document.getElementById("product-dosage").value.trim(),
+                    side_effects: linesToArray(
+                        document.getElementById("product-side-effects").value
+                    ),
+                    precautions: linesToArray(
+                        document.getElementById("product-precautions").value
+                    )
+                };
+                var nextProducts = products.slice();
+                var existingIndex = -1;
+
+                if (editingProductId !== "") {
+                    for (var i = 0; i < products.length; i++) {
+                        if (products[i].id === editingProductId) {
+                            existingIndex = i;
+                            break;
+                        }
+                    }
+                    if (existingIndex === -1) {
+                        document.getElementById("products-status").textContent =
+                            "The product being edited could not be found.";
+                        return;
+                    }
+                    nextProducts[existingIndex] = Object.assign(
+                        {}, products[existingIndex], productFields
+                    );
+                } else {
+                    productFields.id = "custom-" + Date.now();
+                    productFields.favorite = false;
+                    productFields["added-to-cart"] = false;
+                    nextProducts.push(productFields);
+                }
+
+                if (saveProductCatalog(nextProducts)) {
+                    renderProducts();
+                    resetProductForm();
+                    document.getElementById("products-status").textContent =
+                        "Product catalog saved. Refresh the shop to see the changes.";
+                }
+            });
+
+            document.getElementById("product-cancel").addEventListener("click", resetProductForm);
+
+            productList.addEventListener("click", function (event) {
+                var button = event.target.closest("button[data-action]");
+                if (!button) {
+                    return;
+                }
+
+                var product = null;
+                for (var i = 0; i < products.length; i++) {
+                    if (products[i].id === button.dataset.id) {
+                        product = products[i];
+                        break;
+                    }
+                }
+                if (!product) {
+                    return;
+                }
+
+                if (button.dataset.action === "edit-product") {
+                    editProduct(product);
+                    return;
+                }
+
+                if (button.dataset.action === "delete-product" &&
+                    window.confirm("Delete " + product.Name + " from the catalog?")) {
+                    var nextProducts = products.filter(function (candidate) {
+                        return candidate.id !== product.id;
+                    });
+                    if (saveProductCatalog(nextProducts)) {
+                        if (editingProductId === product.id) {
+                            resetProductForm();
+                        }
+                        renderProducts();
+                        document.getElementById("products-status").textContent =
+                            "Product deleted from the saved catalog.";
+                    }
+                }
+            });
+
+            document.querySelectorAll(".view-all-button").forEach(function (button) {
+                button.addEventListener("click", function () {
+                    var container = document.getElementById(button.dataset.target);
+                    container.classList.toggle("expanded");
+                    updateViewAllButton(container);
+                });
+            });
+
+            // Reviews and contact messages reuse the keys written by the shop's existing features.
+            function readList(key) {
+                var saved = localStorage.getItem(key);
+                if (saved === null) {
+                    return [];
+                }
+                var values = JSON.parse(saved);
+                if (!Array.isArray(values)) {
+                    throw new Error("Saved data is not a list.");
+                }
+                return values;
+            }
+
+            function saveList(key, values, statusElement) {
+                try {
+                    localStorage.setItem(key, JSON.stringify(values));
+                    return true;
+                } catch (error) {
+                    statusElement.textContent = "Could not save this change in localStorage.";
+                    return false;
+                }
+            }
+
+            function renderReviews() {
+                var container = document.getElementById("admin-review-list");
+                var status = document.getElementById("reviews-status");
+                try {
+                    var reviews = readList(reviewsKey);
+                    container.textContent = "";
+                    container.classList.remove("expanded");
+                    if (reviews.length === 0) {
+                        container.appendChild(emptyMessage("No customer reviews yet."));
+                        updateViewAllButton(container);
+                        return;
+                    }
+
+                    for (var i = 0; i < reviews.length; i++) {
+                        var review = reviews[i];
+                        var productName = "Product no longer in catalog";
+                        for (var j = 0; j < products.length; j++) {
+                            if (String(products[j].id) === String(review.productId)) {
+                                productName = products[j].Name;
+                                break;
+                            }
+                        }
+
+                        var card = document.createElement("article");
+                        var title = document.createElement("h3");
+                        var rating = document.createElement("p");
+                        var comment = document.createElement("p");
+                        var date = document.createElement("p");
+                        card.className = "review-card dashboard-list-item";
+                        title.textContent = productName;
+                        rating.textContent = "Rating: " + (review.rating || 0) + " / 5";
+                        comment.textContent = review.comment || "";
+                        date.textContent = review.createdAt ?
+                            new Date(review.createdAt).toLocaleString() : "";
+                        card.append(
+                            title, rating, comment, date,
+                            makeButton("Delete review", "delete-review", String(i), "danger")
+                        );
+                        container.appendChild(card);
+                    }
+                    status.textContent = "";
+                    updateViewAllButton(container);
+                } catch (error) {
+                    status.textContent = "Could not read saved reviews: " + error.message;
+                }
+            }
+
+            document.getElementById("admin-review-list").addEventListener("click", function (event) {
+                var button = event.target.closest("button[data-action='delete-review']");
+                if (!button || !window.confirm("Delete this review?")) {
+                    return;
+                }
+                var reviews = readList(reviewsKey);
+                reviews.splice(Number(button.dataset.id), 1);
+                if (saveList(reviewsKey, reviews, document.getElementById("reviews-status"))) {
+                    renderReviews();
+                }
+            });
+
+            function renderMessages() {
+                var container = document.getElementById("admin-message-list");
+                var status = document.getElementById("messages-status");
+                try {
+                    var messages = readList(messagesKey);
+                    container.textContent = "";
+                    container.classList.remove("expanded");
+                    if (messages.length === 0) {
+                        container.appendChild(emptyMessage("No contact messages yet."));
+                        updateViewAllButton(container);
+                        return;
+                    }
+
+                    for (var i = 0; i < messages.length; i++) {
+                        var message = messages[i];
+                        var card = document.createElement("article");
+                        var title = document.createElement("h3");
+                        var sender = document.createElement("p");
+                        var phone = document.createElement("p");
+                        var content = document.createElement("p");
+                        var date = document.createElement("p");
+                        card.className = "message-card dashboard-list-item";
+                        title.textContent = message.subject || "Contact message";
+                        sender.textContent =
+                            (message.name || "Unknown") + " · " + (message.email || "");
+                        phone.textContent = message.phone ? "Phone: " + message.phone : "";
+                        content.textContent = message.message || "";
+                        date.textContent = message.createdAt ?
+                            new Date(message.createdAt).toLocaleString() : "";
+                        card.append(
+                            title, sender, phone, content, date,
+                            makeButton("Delete message", "delete-message", String(i), "danger")
+                        );
+                        container.appendChild(card);
+                    }
+                    status.textContent = "";
+                    updateViewAllButton(container);
+                } catch (error) {
+                    status.textContent = "Could not read saved messages: " + error.message;
+                }
+            }
+
+            document.getElementById("admin-message-list").addEventListener("click", function (event) {
+                var button = event.target.closest("button[data-action='delete-message']");
+                if (!button || !window.confirm("Delete this contact message?")) {
+                    return;
+                }
+                var messages = readList(messagesKey);
+                messages.splice(Number(button.dataset.id), 1);
+                if (saveList(messagesKey, messages, document.getElementById("messages-status"))) {
+                    renderMessages();
+                }
+            });
+
+            document.getElementById("logout-button").addEventListener("click", function () {
+                localStorage.removeItem("carebridge-role");
+                localStorage.removeItem("carebridge-user-email");
+                window.location.href = "login.html";
+            });
+
+            setProductFormEnabled(false);
+            document.getElementById("products-status").textContent = "Loading product catalog...";
+            loadProducts().then(function () {
+                renderReviews();
+                renderMessages();
+            }).catch(function (error) {
+                document.getElementById("products-status").textContent =
+                    "Could not load products: " + error.message;
+                renderReviews();
+                renderMessages();
+            });
+        })();
+    </script>
+</body>
+</html>

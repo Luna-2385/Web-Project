@@ -173,6 +173,7 @@ nav {
 }
 
 nav > a,
+nav > button,
 .nav-item > a {
     color: var(--writing);
     font-size: 14px;
@@ -182,8 +183,209 @@ nav > a,
 }
 
 nav > a:hover,
+nav > button:hover,
 .nav-item > a:hover {
     color: var(--light);
+}
+
+.contact-open-button {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.contact-dialog {
+    width: min(460px, calc(100% - 32px));
+    max-height: calc(100% - 32px);
+    padding: 24px;
+    border: 1px solid var(--light);
+    border-radius: 16px;
+    color: var(--navy);
+    background: var(--white);
+    box-shadow: 0 16px 48px rgba(18, 59, 90, 0.24);
+}
+
+.contact-dialog[open] {
+    margin: auto;
+}
+
+.contact-dialog::backdrop {
+    background: rgba(18, 39, 53, 0.55);
+}
+
+.contact-dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.contact-dialog-header h2 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.contact-close-button {
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    color: var(--navy);
+    background: var(--writing);
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.contact-form {
+    display: grid;
+    gap: 8px;
+}
+
+.contact-form[hidden],
+.contact-success[hidden] {
+    display: none;
+}
+
+.contact-form label {
+    font-weight: 600;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    margin-bottom: 6px;
+    padding: 10px 12px;
+    border: 1px solid var(--light);
+    border-radius: 8px;
+    color: var(--navy);
+    background: #F8FBFA;
+    font: inherit;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: var(--teal);
+    outline: 2px solid rgba(20, 143, 145, 0.16);
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+.contact-send-button {
+    margin-top: 8px;
+    padding: 11px 16px;
+    border: 0;
+    border-radius: 8px;
+    color: var(--white);
+    background: var(--teal);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.contact-send-button:hover {
+    background: var(--navy);
+}
+
+.contact-success {
+    margin: 0;
+    padding: 14px;
+    border-radius: 8px;
+    color: var(--navy);
+    background: var(--writing);
+}
+
+.about-dialog {
+    width: min(680px, calc(100% - 32px));
+    max-width: none;
+    max-height: 90vh;
+    padding: 0;
+    overflow-y: auto;
+    border: 1px solid var(--light);
+    border-radius: 18px;
+    color: var(--navy);
+    background: var(--white);
+    box-shadow: 0 16px 48px rgba(18, 59, 90, 0.24);
+}
+
+.about-dialog[open] {
+    margin: auto;
+}
+
+.about-dialog::backdrop {
+    background: rgba(18, 39, 53, 0.55);
+}
+
+.about-dialog-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
+    align-items: center;
+    gap: 28px;
+    padding: 38px;
+}
+
+.about-dialog-image {
+    display: grid;
+    min-height: 230px;
+    place-items: center;
+    padding: 20px;
+    border: 1px solid #E5EFED;
+    border-radius: 14px;
+    background: #F8FBFA;
+}
+
+.about-dialog-image img {
+    display: block;
+    width: 100%;
+    max-height: 230px;
+    object-fit: contain;
+}
+
+.about-dialog-copy h2 {
+    margin: 0 0 10px;
+    color: var(--navy);
+    font-size: 1.65rem;
+}
+
+.about-dialog-copy h3 {
+    margin: 20px 0 8px;
+    color: var(--teal);
+    font-size: 1.15rem;
+}
+
+.about-dialog-copy p {
+    margin: 0;
+    color: #536D78;
+}
+
+.about-dialog-copy .about-dialog-tagline {
+    margin-top: 20px;
+    color: var(--navy);
+    font-weight: 700;
+}
+
+.about-dialog-close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    z-index: 1;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    color: var(--navy);
+    background: var(--writing);
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.about-dialog-close:hover {
+    background: var(--light);
 }
 
 .nav-item {
@@ -791,6 +993,38 @@ nav > a:hover,
     font-weight: 750;
 }
 
+.product-review-summary {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: -8px 0 14px;
+    color: #536D78;
+    font-size: 14px;
+}
+
+.product-review-stars {
+    color: #E99A23;
+    font-size: 18px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.product-review-average {
+    font-weight: 700;
+}
+
+.product-reviews-link {
+    color: #117F79;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.product-reviews-link:hover {
+    color: var(--navy);
+}
+
 .product-details-field {
     margin: 14px 0;
     padding: 13px 15px;
@@ -817,6 +1051,86 @@ nav > a:hover,
     padding-left: 20px;
 }
 
+.product-reviews-section {
+    scroll-margin-top: 16px;
+}
+
+.product-reviews-list {
+    margin-top: 10px;
+}
+
+.product-reviews-empty,
+.product-review-purchase-required {
+    margin: 8px 0 0;
+    color: #637B84;
+    font-size: 14px;
+}
+
+.product-review {
+    padding: 12px 0;
+    border-top: 1px solid #E1EFEB;
+}
+
+.product-review-heading {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.product-review-heading time {
+    margin-left: auto;
+    color: #637B84;
+    font-size: 12px;
+}
+
+.product-review-verified {
+    color: #117F79;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.product-review-form {
+    display: grid;
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #E1EFEB;
+}
+
+.product-review-form label {
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.product-review-form select,
+.product-review-form textarea {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1px solid #D6E8E4;
+    border-radius: 10px;
+    background: var(--white);
+    color: var(--navy);
+    font: inherit;
+}
+
+.product-review-submit {
+    justify-self: start;
+    padding: 9px 16px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--teal);
+    color: var(--white);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.product-review-submit:hover {
+    background: var(--navy);
+}
+
 .product-details-purchase {
     display: flex;
     align-items: center;
@@ -825,6 +1139,10 @@ nav > a:hover,
     margin-top: 20px;
     padding-top: 16px;
     border-top: 1px solid #DCEDE8;
+}
+
+.product-details-purchase[hidden] {
+    display: none;
 }
 
 .product-details-quantity {
@@ -872,6 +1190,136 @@ nav > a:hover,
     min-height: 52vh;
     place-items: center;
     padding: 52px 16px;
+}
+
+.order-history {
+    width: min(100%, 850px);
+    margin: 24px auto 0;
+}
+
+.order-history > h2 {
+    margin-bottom: 16px;
+    color: var(--navy);
+    font-size: 26px;
+    font-weight: 750;
+}
+
+.orders-note {
+    margin-bottom: 12px;
+    color: #637B84;
+    font-size: 14px;
+}
+
+.orders-empty,
+.order-history-card {
+    padding: 20px;
+    border: 1px solid #E4EEEC;
+    border-radius: 16px;
+    background: var(--white);
+    box-shadow: 0 8px 24px rgba(20, 59, 85, 0.06);
+}
+
+.orders-empty {
+    color: #637B84;
+}
+
+.order-history-card + .order-history-card {
+    margin-top: 14px;
+}
+
+.order-history-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #E4EEEC;
+}
+
+.order-history-heading h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.order-history-heading time {
+    color: #637B84;
+    font-size: 13px;
+}
+
+.order-history-items {
+    display: grid;
+    gap: 10px;
+    margin: 14px 0;
+    padding: 0;
+    list-style: none;
+}
+
+.order-history-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px;
+    border: 1px solid #E4EEEC;
+    border-radius: 12px;
+    background: #F8FBFA;
+}
+
+.order-history-item > img {
+    flex: 0 0 64px;
+    width: 64px;
+    height: 64px;
+    border-radius: 8px;
+    background: var(--white);
+    object-fit: contain;
+}
+
+.order-history-item-info {
+    min-width: 0;
+    flex: 1;
+}
+
+.order-history-item-info h4 {
+    margin: 0;
+    color: var(--navy);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.order-history-item-info p {
+    margin: 4px 0 0;
+    color: #637B84;
+    font-size: 13px;
+}
+
+.order-review-button {
+    margin-top: 8px;
+    padding: 6px 11px;
+    border: 1px solid #D6E8E4;
+    border-radius: 999px;
+    background: var(--white);
+    color: #117F79;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.order-review-button:hover {
+    border-color: var(--teal);
+    background: var(--writing);
+    color: var(--navy);
+}
+
+.order-history-item-total {
+    flex-shrink: 0;
+    color: var(--navy);
+    font-size: 14px;
+}
+
+.order-history-total {
+    margin: 0;
+    color: var(--navy);
+    font-weight: 750;
+    text-align: right;
 }
 
 #cart-list {
@@ -1232,17 +1680,28 @@ nav > a:hover,
     gap: 7px;
 }
 
-.login-field input {
+.login-field input,
+.login-field select {
     width: 100%;
     padding: 12px 14px;
     border: 1px solid #CFE3DE;
     border-radius: 10px;
     outline: none;
+    background: var(--white);
 }
 
-.login-field input:focus {
+.login-field[hidden] {
+    display: none;
+}
+
+.login-field input:focus,
+.login-field select:focus {
     border-color: var(--teal);
     box-shadow: 0 0 0 3px rgba(20, 143, 145, 0.12);
+}
+
+.login-field small {
+    color: #637B84;
 }
 
 .login-form button {
@@ -1412,6 +1871,19 @@ footer,
         gap: 14px 22px;
     }
 
+    .about-dialog-layout {
+        gap: 20px;
+        padding: 32px 24px 24px;
+    }
+
+    .about-dialog-image {
+        min-height: 180px;
+    }
+
+    .about-dialog-image img {
+        max-height: 180px;
+    }
+
     .dropdown {
         max-width: calc(100vw - 64px);
     }
@@ -1482,6 +1954,20 @@ footer,
 }
 
 @media (max-width: 520px) {
+    .about-dialog-layout {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 38px 20px 20px;
+    }
+
+    .about-dialog-image {
+        min-height: 130px;
+    }
+
+    .about-dialog-image img {
+        max-height: 120px;
+    }
+
     .dropdown {
         width: 90vw;
         padding: 15px;

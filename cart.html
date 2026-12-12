@@ -68,7 +68,29 @@
     </header>
     <main class="cart-page container">
         <div id="cart-list"></div>
+        <section class="order-history" aria-labelledby="order-history-title">
+            <h2 id="order-history-title">Your Orders</h2>
+            <p class="orders-note">Your order history is saved in this browser.</p>
+            <div id="order-history-list"></div>
+        </section>
     </main>
+    <div id="product-details-modal" class="product-details-modal" hidden>
+        <section class="product-details-panel" role="dialog" aria-modal="true"
+            aria-labelledby="product-details-title" tabindex="-1">
+            <button type="button" class="product-details-close" aria-label="Close product details">&times;</button>
+            <div class="product-details-content"></div>
+            <div class="product-details-purchase">
+                <div class="product-details-quantity" aria-label="Quantity">
+                    <button type="button" class="product-details-quantity-button" data-change="-1"
+                        aria-label="Decrease quantity">-</button>
+                    <span class="product-details-quantity-value" aria-live="polite">1</span>
+                    <button type="button" class="product-details-quantity-button" data-change="1"
+                        aria-label="Increase quantity">+</button>
+                </div>
+                <button type="button" class="addtocart product-details-add">ADD TO CART</button>
+            </div>
+        </section>
+    </div>
          <footer id="about">
         <div class="footer-content">
             <h3>CareBridge</h3>
